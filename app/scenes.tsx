@@ -1,0 +1,128 @@
+import Image from "next/image";
+
+import { projects } from "./data";
+const cast = ["geto", "toji", "mahito", "sukuna"];
+export function Petals() {
+  return (
+    <div className="petals" aria-hidden>
+      {Array.from({ length: 40 }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            left: ((i * 43) % 101) + "%",
+            top: ((i * 29) % 107) + "%",
+            animationDelay: -i * 1.37 + "s",
+            animationDuration: 6 + (i % 9) + "s",
+            scale: 0.4 + (i % 6) * 0.18,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+export function Opening() {
+  return (
+    <section id="home">
+      <div className="stage">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1400 800"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M-10 295 Q86 129 347 345 T655 305 C723 -100 1472 114 1115 362 S933 35 1499 290 M-20 520 C220 700 292 256 409 420 S160 564 454 276 S923 449 1415 369"
+            fill="none"
+            stroke="#ef522c"
+          />
+        </svg>
+        <div className="copy">
+          <h1>
+            <span>Manjeet</span> <span>Kumar</span>
+          </h1>
+          <div className="meta">
+            <small>AI &amp; Full-Stack Developer</small>
+            <small>Portfolio　/　2026</small>
+          </div>
+          <div className="base">
+            <p>
+              Computer Science
+              <br />
+              AI &amp; Machine Learning
+            </p>
+            <a className="cta" href="#work">
+              Explore my work
+            </a>
+          </div>
+        </div>
+        {[
+          "AI ENGINEERING　✦　FULL-STACK　✦　HACKATHONS　✦　",
+          "THE SIX EYES　✦　無下限　✦　LIMITLESS　✦　",
+        ].map((s) => (
+          <div key={s} className="band" aria-hidden>
+            {s.repeat(12)}
+          </div>
+        ))}
+        <Image
+          className="hero"
+          width={500}
+          height={500}
+          priority
+          unoptimized
+          src="/gojo.webp"
+          alt=""
+        />
+        <aside>
+          <a href="#origin">↓　Scroll to explore</a>
+          <span>六眼　 /　 02</span>
+        </aside>
+      </div>
+    </section>
+  );
+}
+export function Passage() {
+  return (
+    <div className="passage" aria-hidden="true">
+      <div className="lens">
+        <div className="rail">
+          {Array.from({ length: 9 }, (_, i) => (
+            <div
+              className="bay"
+              key={i}
+              style={{ transform: "translateZ(" + -i * 840 + "px)" }}
+            >
+              {["west", "east", "roof", "floor"].map((s) => (
+                <div className={s} key={s} />
+              ))}
+              <i />
+              <b />
+              {[1, 3, 5, 7].includes(i) && (
+                <div className="marker">
+                  <Image
+                    src={"/" + cast[(i - 1) / 2] + ".webp"}
+                    loading="eager"
+                    width={360}
+                    height={360}
+                    alt=""
+                    unoptimized
+                  />
+                  <span>
+                    0{(i + 1) / 2}　 /　 {cast[(i - 1) / 2]}
+                  </span>
+                  <strong>{projects[(i - 1) / 2][0]}</strong>
+                </div>
+              )}
+            </div>
+          ))}
+          <div className="door">
+            <span>
+              Domain
+              <br />
+              Expansions
+            </span>
+          </div>
+        </div>
+        <div className="caption">領域展開　/　Selected projects</div>
+      </div>
+    </div>
+  );
+}
