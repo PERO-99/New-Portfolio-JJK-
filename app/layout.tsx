@@ -12,6 +12,20 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/backgrounds/unlimited-void.webp"
+          media="(min-width: 801px)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/backgrounds/unlimited-void-mobile.webp"
+          media="(max-width: 800px)"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

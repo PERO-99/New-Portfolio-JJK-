@@ -24,15 +24,26 @@ export function Opening() {
   return (
     <section id="home">
       <div className="stage">
+        <span className="void-clouds" aria-hidden="true" />
+        <span className="void-ring" aria-hidden="true" />
         <svg
           aria-hidden="true"
           viewBox="0 0 1400 800"
           preserveAspectRatio="none"
         >
           <path
-            d="M-10 295 Q86 129 347 345 T655 305 C723 -100 1472 114 1115 362 S933 35 1499 290 M-20 520 C220 700 292 256 409 420 S160 564 454 276 S923 449 1415 369"
+            d="M-10 295 Q86 129 347 345 T655 305 C723 -100 1472 114 1115 362 S933 35 1499 290"
             fill="none"
-            stroke="#ef522c"
+            stroke="#398bff"
+            strokeOpacity="0.6"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-20 520 C220 700 292 256 409 420 S160 564 454 276 S923 449 1415 369"
+            fill="none"
+            stroke="#8054f4"
+            strokeOpacity="0.52"
+            strokeWidth="1.4"
           />
         </svg>
         <div className="copy">
@@ -71,6 +82,7 @@ export function Opening() {
           src="/gojo.webp"
           alt=""
         />
+        <span className="void-streaks" aria-hidden="true" />
         <aside>
           <a href="#origin">↓　Scroll to explore</a>
           <span>六眼　 /　 02</span>

@@ -27,7 +27,11 @@ export function Skills() {
       );
   }
   return (
-    <section id="skills" style={{ "--tone": color } as React.CSSProperties}>
+    <section
+      id="skills"
+      data-skill={skills[i][0].toLowerCase().replace(/\s+/g, "-")}
+      style={{ "--tone": color } as React.CSSProperties}
+    >
       <Petals />
       <small>04　 /　 術式</small>
       <h2>Cursed techniques</h2>
@@ -35,6 +39,7 @@ export function Skills() {
         {skills.map(([name], n) => (
           <button
             key={name}
+            data-name={name.toLowerCase().replace(/\s+/g, "-")}
             aria-pressed={i === n}
             onMouseEnter={() => {
               if (n !== i && matchMedia("(hover:hover)").matches) select(n);
@@ -293,6 +298,7 @@ export function Engine() {
         Skip to projects
       </a>
       <dialog aria-label="Awakening" ref={intro} className="intro">
+        <span className="intro-lines" aria-hidden="true" />
         <div className="sigil">
           <Image src="/eye.svg" width={150} height={110} alt="Six Eyes" />
           六眼
