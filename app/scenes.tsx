@@ -34,15 +34,15 @@ export function Opening() {
           <path
             d="M-10 295 Q86 129 347 345 T655 305 C723 -100 1472 114 1115 362 S933 35 1499 290"
             fill="none"
-            stroke="#398bff"
-            strokeOpacity="0.6"
+            stroke="#8054f4"
+            strokeOpacity="0.65"
             strokeWidth="1.5"
           />
           <path
             d="M-20 520 C220 700 292 256 409 420 S160 564 454 276 S923 449 1415 369"
             fill="none"
-            stroke="#8054f4"
-            strokeOpacity="0.52"
+            stroke="#a855f7"
+            strokeOpacity="0.55"
             strokeWidth="1.4"
           />
         </svg>
