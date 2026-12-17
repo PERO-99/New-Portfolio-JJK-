@@ -237,7 +237,7 @@ export function Engine() {
           .to(el, { opacity: 0, duration: 0.4 }, i * 2.62 + 1.62);
       });
       gsap.utils
-        .toArray<HTMLElement>("#origin p,h2,.record")
+        .toArray<HTMLElement>("#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2")
         .forEach((el) =>
           gsap.from(el, {
             clipPath: "inset(0 0 100% 0)",
@@ -251,75 +251,49 @@ export function Engine() {
             },
           }),
         );
-      gsap.utils.toArray<HTMLElement>("#work article").forEach((article) => {
-        const content = article.querySelectorAll<HTMLElement>(":scope > div > *");
-        const fig = article.querySelector<HTMLElement>("figure");
-        const frame = article.querySelector<HTMLElement>("figure .frame");
-        const caption = article.querySelector<HTMLElement>("figcaption");
-        const img = article.querySelector<HTMLElement>("figure .frame img");
-
-        const reveal = gsap.timeline({
+      gsap.to(".work-pin", {
+        scale: 0.84,
+        y: -32,
+        opacity: 0.14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".work-grid",
+          start: "top 92%",
+          end: "top 20%",
+          scrub: true,
+        },
+      });
+      gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
+        const frame = card.querySelector<HTMLElement>(".dcard-frame");
+        const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: article,
-            start: "top 86%",
-            end: "bottom 14%",
+            trigger: card,
+            start: "top 90%",
+            end: "bottom 15%",
             toggleActions: "play none none reverse",
           },
         });
-        if (content.length) {
-          reveal.from(
-            content,
-            {
-              y: 44,
-              opacity: 0,
-              duration: 0.72,
-              stagger: 0.08,
-              ease: "power3.out",
-            },
-            0,
-          );
-        }
+        tl.from(
+          card,
+          {
+            y: 72,
+            scale: 0.94,
+            opacity: 0,
+            duration: 0.82,
+            delay: (i % 3) * 0.08,
+            ease: "power3.out",
+          },
+          0,
+        );
         if (frame) {
-          reveal.from(
+          tl.from(
             frame,
             {
               clipPath: "inset(0 0 100% 0)",
-              scale: 0.94,
-              opacity: 0,
-              duration: 0.88,
+              duration: 0.9,
               ease: "power3.out",
             },
-            0.08,
-          );
-        }
-        if (caption) {
-          reveal.from(
-            caption,
-            {
-              y: 12,
-              opacity: 0,
-              duration: 0.55,
-              ease: "power2.out",
-            },
-            0.28,
-          );
-        }
-
-        if (img) {
-          gsap.fromTo(
-            img,
-            { scale: 1.14, yPercent: -6 },
-            {
-              scale: 1,
-              yPercent: 6,
-              ease: "none",
-              scrollTrigger: {
-                trigger: article,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.5,
-              },
-            },
+            0.12,
           );
         }
       });

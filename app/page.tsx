@@ -93,70 +93,104 @@ export default function Home() {
         <Skills />
         <Passage />
         <section id="work">
-          <small>05　 /　 領域展開　 •　 Project index</small>
-          <h2>
-            Domain
-            <br />
-            Expansions
-          </h2>
-          <div className="links">
-            {projects.map((p, i) => (
-              <a key={p.id} href={"#" + p.id}>
-                0{i + 1}　{p.shortTitle}
-              </a>
-            ))}
+          <h2 className="sr-only">Domain Expansions</h2>
+          <div className="work-stage">
+            <div className="work-pin">
+              <small>— 05　 /　 領域展開　 •　 DOMAIN EXPANSIONS</small>
+              <div className="work-centerpiece">
+                <span className="work-tag">PROJECTS</span>
+                <strong className="work-num">05</strong>
+                <span className="work-sub">BUILDS</span>
+              </div>
+              <p className="work-lead">
+                Autonomous AI agents, multi-agent pipelines, and full-stack
+                systems engineered for real-world challenges.
+              </p>
+              <div className="links work-jump">
+                {projects.map((p, i) => (
+                  <a key={p.id} href={"#" + p.id}>
+                    0{i + 1}　{p.shortTitle}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="work-grid">
+              {projects.map((p, i) => {
+                const kanji = ["壱", "弐", "参", "肆", "伍"][i] ?? "零";
+                const mid = Math.ceil(p.technologies.length / 2);
+                const perkA = p.technologies.slice(0, mid).join(" · ");
+                const perkB = p.technologies.slice(mid).join(" · ");
+                return (
+                  <article
+                    id={p.id}
+                    key={p.id}
+                    className={i < 2 ? "dcard dcard--lg" : "dcard dcard--sm"}
+                    data-featured={i === 0 ? "true" : undefined}
+                  >
+                    <div className="dcard-inner">
+                      <div className="dcard-head">
+                        <span className="dcard-kanji" aria-hidden>
+                          {kanji}
+                        </span>
+                        <div>
+                          <small>
+                            DOMAIN 0{i + 1} · {p.subtitle}
+                          </small>
+                          <h3>{p.title}</h3>
+                        </div>
+                      </div>
+                      <div className="dcard-frame">
+                        <Image
+                          width={1280}
+                          height={720}
+                          sizes={
+                            i < 2
+                              ? "(max-width:900px) 92vw, 44vw"
+                              : "(max-width:900px) 92vw, 29vw"
+                          }
+                          src={p.screenshot}
+                          alt={`${p.title} — ${p.subtitle} interface`}
+                        />
+                      </div>
+                      <p className="dcard-desc">{p.description}</p>
+                      <ul className="dcard-perks">
+                        <li>{perkA}</li>
+                        {perkB && <li>{perkB}</li>}
+                      </ul>
+                      <div className="links dcard-links">
+                        {p.liveDemo && (
+                          <a
+                            href={p.liveDemo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Live demo ↗
+                          </a>
+                        )}
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            GitHub ↗
+                          </a>
+                        )}
+                        {!p.liveDemo && !p.github && (
+                          <span className="dcard-note">
+                            Local Multi-Agent Runtime
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
 
-          {projects.map((p, i) => (
-            <article id={p.id} key={p.id}>
-              <div>
-                <small>Domain　/　0{i + 1}</small>
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-                <div className="tools">{p.technologies.join(" · ")}</div>
-                {(p.liveDemo || p.github) && (
-                  <div className="links">
-                    {p.liveDemo && (
-                      <a
-                        href={p.liveDemo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Live demo ↗
-                      </a>
-                    )}
-                    {p.github && (
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-              <figure>
-                <div className="frame">
-                  <Image
-                    width={1280}
-                    height={720}
-                    sizes="(max-width:800px) 90vw, 52vw"
-                    src={p.screenshot}
-                    alt={`${p.title} — ${p.subtitle} interface`}
-                  />
-                </div>
-                <figcaption>
-                  {p.liveDemo
-                    ? "Live deployment capture"
-                    : "Application interface"}
-                </figcaption>
-              </figure>
-            </article>
-          ))}
-
-          <div className="links">
+          <div className="links work-footer">
             <a href={github} target="_blank" rel="noopener noreferrer">
               Browse all repositories on GitHub ↗
             </a>
