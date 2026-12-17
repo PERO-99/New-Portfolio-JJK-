@@ -1,7 +1,14 @@
 import Image from "next/image";
+import {
+  github,
+  profile,
+  projects,
+  resumeDownloadName,
+  resumePath,
+} from "./data";
 
-import { projects } from "./data";
 const cast = ["geto", "toji", "mahito", "sukuna"];
+
 export function Petals() {
   return (
     <div className="petals" aria-hidden>
@@ -20,6 +27,7 @@ export function Petals() {
     </div>
   );
 }
+
 export function Opening() {
   return (
     <section id="home">
@@ -51,14 +59,13 @@ export function Opening() {
             <span>Manjeet</span> <span>Kumar</span>
           </h1>
           <div className="meta">
-            <small>AI &amp; Full-Stack Developer</small>
-            <small>Portfolio　/　2026</small>
+            <small>{profile.title} · Ranchi, India</small>
+            <small>{profile.highlights}</small>
           </div>
           <div className="base">
             <p>
-              Computer Science
-              <br />
-              AI &amp; Machine Learning
+              Building autonomous AI agents, intelligent platforms and
+              practical solutions for real-world challenges.
             </p>
             <a className="cta" href="#work">
               Explore my work
@@ -83,6 +90,18 @@ export function Opening() {
           alt=""
         />
         <span className="void-streaks" aria-hidden="true" />
+        <nav className="base-actions" aria-label="Quick actions">
+          <a href={resumePath} target="_blank" rel="noopener noreferrer">
+            View Resume ↗
+          </a>
+          <a href={resumePath} download={resumeDownloadName}>
+            Download Resume ↓
+          </a>
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a href="#contact">Contact ↓</a>
+        </nav>
         <aside>
           <a href="#origin">↓　Scroll to explore</a>
           <span>六眼　 /　 02</span>
@@ -91,40 +110,49 @@ export function Opening() {
     </section>
   );
 }
+
 export function Passage() {
+  const featured = projects
+    .filter((p) => typeof p.corridorOrder === "number")
+    .sort((a, b) => (a.corridorOrder ?? 0) - (b.corridorOrder ?? 0));
+
   return (
     <div className="passage" aria-hidden="true">
       <div className="lens">
         <div className="rail">
-          {Array.from({ length: 9 }, (_, i) => (
-            <div
-              className="bay"
-              key={i}
-              style={{ transform: "translateZ(" + -i * 840 + "px)" }}
-            >
-              {["west", "east", "roof", "floor"].map((s) => (
-                <div className={s} key={s} />
-              ))}
-              <i />
-              <b />
-              {[1, 3, 5, 7].includes(i) && (
-                <div className="marker">
-                  <Image
-                    src={"/" + cast[(i - 1) / 2] + ".webp"}
-                    loading="eager"
-                    width={360}
-                    height={360}
-                    alt=""
-                    unoptimized
-                  />
-                  <span>
-                    0{(i + 1) / 2}　 /　 {cast[(i - 1) / 2]}
-                  </span>
-                  <strong>{projects[(i - 1) / 2][0]}</strong>
-                </div>
-              )}
-            </div>
-          ))}
+          {Array.from({ length: 9 }, (_, i) => {
+            const idx = (i - 1) / 2;
+            const proj = featured[idx];
+            return (
+              <div
+                className="bay"
+                key={i}
+                style={{ transform: "translateZ(" + -i * 840 + "px)" }}
+              >
+                {["west", "east", "roof", "floor"].map((s) => (
+                  <div className={s} key={s} />
+                ))}
+                <i />
+                <b />
+                {[1, 3, 5, 7].includes(i) && proj && (
+                  <div className="marker">
+                    <Image
+                      src={"/" + cast[idx] + ".webp"}
+                      loading="eager"
+                      width={360}
+                      height={360}
+                      alt=""
+                      unoptimized
+                    />
+                    <span>
+                      0{(i + 1) / 2}　 /　 {cast[idx]}
+                    </span>
+                    <strong>{proj.shortTitle}</strong>
+                  </div>
+                )}
+              </div>
+            );
+          })}
           <div className="door">
             <span>
               Domain

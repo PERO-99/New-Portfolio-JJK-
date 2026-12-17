@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { chapters, skills } from "./data";
+import { chapters, resumePath, skills } from "./data";
 export function Skills() {
   const [i, set] = useState(0);
   const [, title, stack, , color] = skills[i];
@@ -338,6 +338,9 @@ export function Engine() {
         <nav>
           <a href="#origin">Origin</a>
           <a href="#work">Projects</a>
+          <a href={resumePath} target="_blank" rel="noopener noreferrer">
+            Resume ↗
+          </a>
           <a href="#contact">Contact ↗</a>
         </nav>
         <motion.button
@@ -354,6 +357,14 @@ export function Engine() {
             0{i + 2}　{id}
           </a>
         ))}
+        <a
+          href={resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => menu.current?.close()}
+        >
+          Resume ↗
+        </a>
       </dialog>
     </>
   );

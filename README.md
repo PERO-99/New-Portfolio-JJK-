@@ -38,17 +38,28 @@ A dark, cinematic *Jujutsu Kaisen*-themed developer portfolio built with **Next.
 
 ---
 
-## Featured Projects
+## Featured Projects (13 Curated)
 
-| # | Project | Summary | Stack | Links |
+### Flagship Systems (`01–04` · Mapped to the 3D Corridor)
+| # | Project | Category | Stack | Links |
 | :-: | :--- | :--- | :--- | :--- |
-| `01` | **LedgerGuard** | Triage agent for broken sales imports that tests repairs on an isolated copy before verifying totals | AI planning · CSV validation | [Source](https://github.com/PERO-99/Pipeline-medic-) · [Demo](https://pipeline-medic-five.vercel.app) |
-| `02` | **VAYU** | Interactive environmental stories exploring carbon emissions from river systems to coral reefs | Interactive stories · VAYU AI | [Source](https://github.com/PERO-99/Project-VAYU) · [Demo](https://project-vayu-zeta.vercel.app) |
-| `03` | **Dost AI** | Platform for navigating legal information and government services in India | React · Firebase · Cloud Run · Gemini · OpenAI · Claude | — |
-| `04` | **AI Security Monitor** | Frontend prototype for monitoring security activity | JavaScript · AI tools | — |
-| `05` | **Gov Service Portal** | Web interface for managing government services | HTML · CSS · JavaScript | — |
-| `06` | **Carbon Emission AI** | Data visualization project making carbon emissions easier to understand | JavaScript · React · AI | — |
-| `07` | **Hackathon Apps** | Rapid prototypes built for timed developer challenges | AI-assisted development · Multiple stacks | — |
+| `01` | **SETU** | Agentic AI · Disaster Intelligence · CV | Next.js · FastAPI · Gemini · YOLOv8 · CesiumJS | [GitHub](https://github.com/PERO-99/SETU-AI-based-Disaster-Management-and-Rapidness-System) |
+| `02` | **ARACHNE 2.0** | Autonomous AI · Adaptive Web Intelligence | Python · Playwright · SQLite WAL · SSE · AST | Local UI Verified |
+| `03` | **Rungta University Event Hub** | Full-Stack · Auth · SQLite | Node.js · SQLite · Scrypt · HttpOnly | [Live Demo](https://aws-student-builder-community-site.vercel.app/) · [GitHub](https://github.com/PERO-99/AWS-student-builder-community-site-) |
+| `04` | **SENTINEL** | AI Engineering · Sports IP Protection | React · Express · Gemini Vision · Recharts | [Live Demo](https://ps-1-google-solution-challenge-code-liart.vercel.app/) · [GitHub](https://github.com/PERO-99/PS-1-Google-Solution-Challenge-CODE4Real) |
+
+### Advanced AI Systems & Additional Applications (`05–13`)
+- **05 · LedgerGuard** — Autonomous Pipeline Triage Agent ([Demo](https://pipeline-medic-five.vercel.app/) · [GitHub](https://github.com/PERO-99/Pipeline-medic-))
+- **06 · SYNAPSE** — Stadium Intelligence Mesh ([GitHub](https://github.com/PERO-99/Project-SYNAPSE))
+- **07 · Planet Wars** — Multi-Agent PPO Battle System ([GitHub](https://github.com/PERO-99/Space-Wars-an-AI-agent-game))
+- **08 · VERITAS X** — AI Trust & Threat Detection Platform ([GitHub](https://github.com/PERO-99/Devfolio-project))
+- **09 · Dost AI** — Legal & Government Assistance Platform
+- **10 · INFERNUS** — Rise of the Damned ([Play Live](https://infernus-the-dungeon-game.onrender.com/) · [GitHub](https://github.com/PERO-99/INFERNUS-The-Dungeon-Game))
+- **11 · Project Tide** — 3D Student Productivity Platform ([GitHub](https://github.com/PERO-99/Project-Tide-for-Students))
+- **12 · SHAMBHALA** — Autonomous Productivity Engine ([Demo](https://shambhala-codingninja-project.vercel.app/) · [GitHub](https://github.com/PERO-99/SHAMBHALA-codingninja-project))
+- **13 · VAYU** — Carbon Footprint Awareness Platform ([Demo](https://project-vayu-zeta.vercel.app/) · [GitHub](https://github.com/PERO-99/Project-VAYU))
+
+See [`CONTENT_AUDIT.md`](./CONTENT_AUDIT.md), [`PROJECT_VERIFICATION.md`](./PROJECT_VERIFICATION.md), [`CHANGELOG.md`](./CHANGELOG.md), and the ATS resume in [`public/resume/Manjeet_Kumar_Resume_Updated.pdf`](./public/resume/Manjeet_Kumar_Resume_Updated.pdf) / [`resume/Manjeet_Kumar_Resume_Updated.docx`](./resume/Manjeet_Kumar_Resume_Updated.docx).
 
 ---
 
