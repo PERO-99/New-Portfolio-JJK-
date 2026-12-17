@@ -136,6 +136,10 @@ export default function Home() {
           </div>
         </section>
         <section id="contact" className="world text-center items-center">
+          <div className="void-finale-bg" aria-hidden="true" />
+          <div className="void-finale-orb" aria-hidden="true" />
+          <div className="void-finale-rings" aria-hidden="true" />
+          <Petals />
           <small>08　 /　 無量空処　 •　 Unlimited Void</small>
           <h2>
             Let’s build

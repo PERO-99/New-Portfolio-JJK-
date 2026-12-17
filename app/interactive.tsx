@@ -255,15 +255,39 @@ export function Engine() {
         xPercent: -4,
         scrollTrigger: { trigger: "#allies", scrub: true },
       });
-      gsap.to("#contact", {
-        backgroundPosition: "65% 30%",
+      const finale = gsap.timeline({
         scrollTrigger: {
           trigger: "#contact",
-          start: "top bottom",
-          end: "top top",
+          start: "top 95%",
+          end: "top 10%",
           scrub: true,
         },
+        defaults: { ease: "none" },
       });
+      finale
+        .fromTo(
+          ".void-finale-bg",
+          { scale: 1.24, opacity: 0.3 },
+          { scale: 1, opacity: 0.95, duration: 1 },
+          0,
+        )
+        .fromTo(
+          ".void-finale-rings",
+          { scale: 0.42, rotation: -36, opacity: 0.12 },
+          { scale: 1, rotation: 18, opacity: 0.9, duration: 1 },
+          0,
+        )
+        .fromTo(
+          ".void-finale-orb",
+          { scale: 0.25, opacity: 0.1 },
+          { scale: 1, opacity: 0.88, duration: 1 },
+          0,
+        )
+        .from(
+          "#contact > small, #contact .email, #contact .links, #contact .cta",
+          { y: 28, opacity: 0, stagger: 0.08, duration: 0.55 },
+          0.35,
+        );
       return () => {
         clearTimeout(timer);
         close();
