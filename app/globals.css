@@ -1348,6 +1348,7 @@ h1 span + span {
 
 article,
 .record {
+  position: relative;
   display: grid;
   grid-template-columns: 39% 56%;
   gap: 5%;
@@ -1357,6 +1358,32 @@ article,
   min-height: 86svh;
   padding: 80px 0;
   scroll-margin-top: 65px;
+}
+
+#work article {
+  overflow-x: clip;
+}
+
+#work article::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--domain, #80dfff),
+    color-mix(in srgb, var(--domain, #80dfff) 35%, transparent) 65%,
+    transparent
+  );
+  transform-origin: left;
+  transform: scaleX(var(--seal, 1));
+  pointer-events: none;
+}
+
+#work article:nth-of-type(even)::before {
+  transform-origin: right;
 }
 
 article small {
@@ -1377,6 +1404,7 @@ article:nth-of-type(even) {
 
 article figure {
   position: relative;
+  overflow: hidden;
   padding: 10px;
   background: linear-gradient(145deg, rgba(8, 14, 32, 0.8), rgba(3, 3, 7, 0.92));
   border: 1px solid
@@ -1384,11 +1412,29 @@ article figure {
   box-shadow:
     0 22px 48px rgba(3, 3, 7, 0.85),
     0 0 38px color-mix(in srgb, var(--domain, #80dfff) 16%, transparent);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+article figure:hover {
+  border-color: var(--domain, var(--ice));
+  box-shadow:
+    0 28px 56px rgba(3, 3, 7, 0.92),
+    0 0 54px color-mix(in srgb, var(--domain, #80dfff) 28%, transparent);
+}
+
+figure .frame {
+  overflow: hidden;
+  background: #030307;
 }
 
 figure img {
+  display: block;
   width: 100%;
   height: auto;
+  will-change: transform;
+  transition: filter 0.35s ease;
 }
 
 figcaption,

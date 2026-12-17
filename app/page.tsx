@@ -144,13 +144,15 @@ export default function Home() {
                 )}
               </div>
               <figure>
-                <Image
-                  width={1280}
-                  height={720}
-                  sizes="(max-width:800px) 90vw, 52vw"
-                  src={p.screenshot}
-                  alt={`${p.title} — ${p.subtitle} interface`}
-                />
+                <div className="frame">
+                  <Image
+                    width={1280}
+                    height={720}
+                    sizes="(max-width:800px) 90vw, 52vw"
+                    src={p.screenshot}
+                    alt={`${p.title} — ${p.subtitle} interface`}
+                  />
+                </div>
                 <figcaption>
                   {p.liveDemo
                     ? "Live deployment capture"
