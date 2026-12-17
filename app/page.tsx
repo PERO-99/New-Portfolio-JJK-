@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Opening, Passage, Petals } from "./scenes";
 import { Engine, Skills } from "./interactive";
 import {
-  certifications,
   github,
   links,
   profile,
@@ -10,69 +9,9 @@ import {
   records,
   resumeDownloadName,
   resumePath,
-  type Project,
 } from "./data";
 
-function ProjectActions({ project }: { project: Project }) {
-  const hasLinks = Boolean(project.liveDemo || project.github);
-  return (
-    <div className="links">
-      {project.liveDemo && (
-        <a
-          href={project.liveDemo}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {project.liveLabel ?? "Live Demo"} ↗
-        </a>
-      )}
-      {project.github && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer">
-          GitHub ↗
-        </a>
-      )}
-      {!hasLinks && <a href={"#" + project.id + "-details"}>View Details</a>}
-    </div>
-  );
-}
-
-function ProjectSpecs({ project }: { project: Project }) {
-  return (
-    <details id={project.id + "-details"} className="tech-details">
-      <summary>Technical Breakdown &amp; Architecture</summary>
-      <div className="details-body">
-        {project.problem && (
-          <p>
-            <strong>Problem:</strong> {project.problem}
-          </p>
-        )}
-        {project.solution && (
-          <p>
-            <strong>Solution:</strong> {project.solution}
-          </p>
-        )}
-        {project.contribution && (
-          <p>
-            <strong>Contribution:</strong> {project.contribution}
-          </p>
-        )}
-        {project.features.length > 0 && (
-          <ul>
-            {project.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </details>
-  );
-}
-
 export default function Home() {
-  const featuredProjects = projects.filter((p) => p.group === "featured");
-  const advancedProjects = projects.filter((p) => p.group === "advanced");
-  const additionalProjects = projects.filter((p) => p.group === "additional");
-
   return (
     <>
       <Engine />
@@ -138,25 +77,23 @@ export default function Home() {
               I’m Manjeet Kumar, a Computer Science Engineering student
               specializing in Artificial Intelligence and Machine Learning at
               Rungta International Skills University. I build autonomous AI
-              agents, multi-agent systems and full-stack applications that
-              address challenges in disaster management, web intelligence,
-              cybersecurity and digital accessibility.
+              agents, multi-agent systems and full-stack applications for
+              disaster management, web intelligence, cybersecurity and digital
+              accessibility.
             </p>
             <p>
               My work includes SETU, a multi-agent disaster management platform,
-              and ARACHNE 2.0, an adaptive web intelligence system designed to
-              discover, develop and reuse new data extraction capabilities.
-              Winning two campus PromptWars competitions and a Hack2Skill
-              competition has strengthened my ability to turn ideas into working
-              intelligent systems that reason, adapt and execute meaningful
-              tasks.
+              and ARACHNE 2.0, an adaptive web intelligence system. Winning two
+              campus PromptWars competitions and a Hack2Skill competition has
+              sharpened how I turn ideas into intelligent systems that reason
+              and execute under pressure.
             </p>
           </div>
         </section>
         <Skills />
         <Passage />
         <section id="work">
-          <small>05　 /　 領域展開　 •　 13 Curated Projects</small>
+          <small>05　 /　 領域展開　 •　 Project index</small>
           <h2>
             Domain
             <br />
@@ -165,13 +102,12 @@ export default function Home() {
           <div className="links">
             {projects.map((p, i) => (
               <a key={p.id} href={"#" + p.id}>
-                {String(i + 1).padStart(2, "0")}　{p.shortTitle}
+                0{i + 1}　{p.shortTitle}
               </a>
             ))}
           </div>
 
-          <div className="group-label">Featured Flagship Systems (01–04)</div>
-          {featuredProjects.map((p, i) => (
+          {projects.map((p, i) => (
             <article
               id={p.id}
               key={p.id}
@@ -181,152 +117,85 @@ export default function Home() {
                 <small>
                   Domain　/　0{i + 1} · {p.category}
                 </small>
-                <h3>{p.shortTitle}</h3>
-                <p className="project-subtitle">{p.title}</p>
-                {p.achievement && (
-                  <div className="project-badge">{p.achievement}</div>
-                )}
+                <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <div className="tools">{p.technologies.join(" · ")}</div>
-                <ProjectSpecs project={p} />
-                <ProjectActions project={p} />
+                {(p.liveDemo || p.github) && (
+                  <div className="links">
+                    {p.liveDemo && (
+                      <a
+                        href={p.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live demo ↗
+                      </a>
+                    )}
+                    {p.github && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <figure>
-                {p.screenshot && (
-                  <Image
-                    width={1280}
-                    height={720}
-                    sizes="(max-width:800px) 90vw, 52vw"
-                    src={p.screenshot}
-                    alt={`${p.shortTitle} — ${p.subtitle} interface screenshot`}
-                  />
-                )}
+                <Image
+                  width={1280}
+                  height={720}
+                  sizes="(max-width:800px) 90vw, 52vw"
+                  src={p.screenshot}
+                  alt={`${p.title} — ${p.subtitle} interface`}
+                />
                 <figcaption>
                   {p.liveDemo
-                    ? "Verified live deployment screenshot"
-                    : "Verified application interface"}
+                    ? "Live deployment capture"
+                    : "Application interface"}
                 </figcaption>
               </figure>
             </article>
           ))}
 
-          <div className="archive-group">
-            <div className="group-label">Advanced AI Systems (05–09)</div>
-            <div className="archive-grid">
-              {advancedProjects.map((p, i) => (
-                <div
-                  id={p.id}
-                  key={p.id}
-                  className="archive-card"
-                  style={{ "--domain": p.accent } as React.CSSProperties}
-                >
-                  {p.screenshot && (
-                    <figure className="archive-shot">
-                      <Image
-                        width={1280}
-                        height={720}
-                        sizes="(max-width:800px) 90vw, 40vw"
-                        src={p.screenshot}
-                        alt={`${p.shortTitle} — ${p.subtitle} interface screenshot`}
-                      />
-                    </figure>
-                  )}
-                  <small>
-                    0{i + 5} · {p.category}
-                  </small>
-                  <h4>{p.title}</h4>
-                  {p.achievement && (
-                    <div className="project-badge">{p.achievement}</div>
-                  )}
-                  <p>{p.description}</p>
-                  <div className="tools">{p.technologies.join(" · ")}</div>
-                  <ProjectSpecs project={p} />
-                  <ProjectActions project={p} />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="archive-group">
-            <div className="group-label">Additional Applications (10–13)</div>
-            <div className="archive-grid">
-              {additionalProjects.map((p, i) => (
-                <div
-                  id={p.id}
-                  key={p.id}
-                  className="archive-card"
-                  style={{ "--domain": p.accent } as React.CSSProperties}
-                >
-                  {p.screenshot && (
-                    <figure className="archive-shot">
-                      <Image
-                        width={1280}
-                        height={720}
-                        sizes="(max-width:800px) 90vw, 40vw"
-                        src={p.screenshot}
-                        alt={`${p.shortTitle} — ${p.subtitle} interface screenshot`}
-                      />
-                    </figure>
-                  )}
-                  <small>
-                    {i + 10} · {p.category}
-                  </small>
-                  <h4>{p.title}</h4>
-                  {p.achievement && (
-                    <div className="project-badge">{p.achievement}</div>
-                  )}
-                  <p>{p.description}</p>
-                  <div className="tools">{p.technologies.join(" · ")}</div>
-                  <ProjectSpecs project={p} />
-                  <ProjectActions project={p} />
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div className="links">
             <a href={github} target="_blank" rel="noopener noreferrer">
-              Explore all repositories on GitHub ↗
+              Browse all repositories on GitHub ↗
             </a>
             <a href={resumePath} target="_blank" rel="noopener noreferrer">
-              View Updated Resume (PDF) ↗
+              View Resume (PDF) ↗
             </a>
           </div>
         </section>
 
         <section id="records">
-          <small>06　 /　 Victories, Rankings &amp; Education</small>
+          <small>06　 /　 Victories, Rankings &amp; Credentials</small>
           <h2>Battles &amp; Records</h2>
           {records.map((r) => (
-            <div key={r.name} className="record" data-tier={r.tier}>
+            <div key={r.name} className="record">
               <h3>{r.date}</h3>
               <div>
                 <strong>{r.name}</strong>
                 <p>{r.note}</p>
+                {r.links && (
+                  <div className="links">
+                    {r.links.map((l) => (
+                      <a
+                        key={l.url}
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           ))}
-
-          <div className="cert-section">
-            <small>Verified Credentials &amp; Challenge Certificates</small>
-            <div className="cert-grid">
-              {certifications.map((c) => (
-                <div key={c.title} className="cert-item">
-                  <strong>{c.title}</strong>
-                  <span>
-                    {c.issuer}
-                    {c.date ? ` · ${c.date}` : ""}
-                    {c.credentialId ? ` · ID: ${c.credentialId}` : ""}
-                  </span>
-                  {c.url && (
-                    <a href={c.url} target="_blank" rel="noopener noreferrer">
-                      Verify Credential ↗
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
 
         <section id="allies">

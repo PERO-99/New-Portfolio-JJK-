@@ -99,10 +99,10 @@ try {
             .evaluate((e) => e.getBoundingClientRect().top),
         ) < 25,
       );
-      await t.locator('a[href="#project-vayu-zeta"]').click();
+      await t.locator('a[href="#sentinel"]').click();
       await t.waitForTimeout(1300);
       await snap("demo");
-      assert(t.url().endsWith("#project-vayu-zeta"));
+      assert(t.url().endsWith("#sentinel"));
       await t.goBack();
       await t.waitForTimeout(300);
       assert(t.url().endsWith("#work"));

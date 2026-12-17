@@ -516,12 +516,11 @@ h1 span + span {
   );
   color: var(--white);
   text-align: left;
-  padding-bottom: 7vh;
+  padding-bottom: 3vh;
 }
 
 .base p {
-  font-size: clamp(14px, 1.3vw, 24px);
-  max-width: 34ch;
+  font-size: clamp(14px, 1.35vw, 28px);
   color: var(--muted);
 }
 
@@ -583,30 +582,6 @@ h1 span + span {
 
 .stage aside a:hover {
   color: #c4b5fd;
-}
-
-.base-actions {
-  position: absolute;
-  left: 7vw;
-  bottom: 6.2%;
-  z-index: 4;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-}
-
-.base-actions a {
-  font: bold 11px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #c4b5fd;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(196, 181, 253, 0.32);
-}
-
-.base-actions a:hover {
-  color: var(--white);
-  border-color: var(--ice);
 }
 
 .band {
@@ -1423,184 +1398,6 @@ figcaption,
   margin-top: 12px;
 }
 
-.group-label {
-  font: 700 12px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ice);
-  margin: 42px 0 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(128, 223, 255, 0.22);
-}
-
-.project-subtitle {
-  font-size: clamp(14px, 1.15vw, 18px);
-  color: var(--muted);
-  margin: 0 0 10px;
-  max-width: 48ch;
-}
-
-.project-badge {
-  display: inline-block;
-  font: 700 11px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ice);
-  border: 1px solid color-mix(in srgb, var(--domain, #80dfff) 45%, transparent);
-  background: color-mix(in srgb, var(--domain, #80dfff) 12%, rgba(5, 5, 8, 0.85));
-  padding: 5px 10px;
-  margin-bottom: 10px;
-}
-
-.tech-details {
-  margin-top: 14px;
-  border: 1px solid rgba(162, 169, 186, 0.22);
-  background: rgba(8, 14, 32, 0.45);
-  padding: 10px 14px;
-}
-
-.tech-details summary {
-  cursor: pointer;
-  font: 700 11px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--domain, var(--ice));
-}
-
-.tech-details .details-body {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #dfe6f5;
-}
-
-.tech-details .details-body p {
-  font-size: 14px;
-  margin: 6px 0;
-  max-width: none;
-}
-
-.tech-details .details-body strong {
-  font-size: 14px;
-  color: var(--white);
-}
-
-.tech-details ul {
-  margin: 8px 0 4px 18px;
-  list-style: disc;
-}
-
-.tech-details li {
-  margin: 4px 0;
-  color: var(--muted);
-}
-
-.archive-group {
-  margin-top: 28px;
-}
-
-.archive-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin-bottom: 24px;
-}
-
-.archive-card {
-  scroll-margin-top: 75px;
-  padding: 22px;
-  background: linear-gradient(155deg, rgba(8, 14, 32, 0.72), rgba(3, 3, 7, 0.94));
-  border: 1px solid
-    color-mix(in srgb, var(--domain, #80dfff) 30%, rgba(245, 247, 252, 0.12));
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.archive-card small {
-  color: var(--domain, var(--ice));
-}
-
-.archive-card h4 {
-  font: 400 clamp(22px, 2vw, 32px) / 1.12 Anton, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  color: var(--white);
-  margin: 2px 0;
-}
-
-.archive-card p {
-  font-size: 15px;
-  line-height: 1.55;
-  margin: 0;
-  max-width: none;
-  color: #dfe6f5;
-}
-
-.archive-shot {
-  padding: 6px;
-  border: 1px solid
-    color-mix(in srgb, var(--domain, #80dfff) 34%, rgba(245, 247, 252, 0.1));
-  background: rgba(3, 3, 7, 0.9);
-  margin-bottom: 4px;
-}
-
-.archive-shot img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.cert-section {
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(162, 169, 186, 0.22);
-}
-
-.cert-section > small {
-  display: block;
-  color: var(--ice);
-  margin-bottom: 20px;
-}
-
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.cert-item {
-  padding: 18px;
-  background: rgba(8, 14, 32, 0.56);
-  border: 1px solid rgba(162, 169, 186, 0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cert-item strong {
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--white);
-}
-
-.cert-item span {
-  font: 12px/1.5 monospace;
-  color: var(--muted);
-}
-
-.cert-item a {
-  margin-top: auto;
-  font: bold 11px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ice);
-}
-
-.cert-item a:hover {
-  color: var(--white);
-}
-
 /* =========================================================
    06. BATTLES & RECORDS — SORCERER MISSION RECORDS
    ========================================================= */
@@ -2040,9 +1837,8 @@ strong {
 
   .base {
     height: 38%;
-    justify-content: flex-start;
-    padding-top: 5.5vh;
-    padding-bottom: 0;
+    justify-content: center;
+    padding-top: 11vh;
   }
 
   .base p {
@@ -2050,21 +1846,7 @@ strong {
   }
 
   .base .cta {
-    font-size: 26px;
-    margin-top: 0;
-  }
-
-  .base-actions {
-    left: 50%;
-    translate: -50% 0;
-    bottom: 7.5%;
-    width: 94vw;
-    justify-content: center;
-    gap: 6px 12px;
-  }
-
-  .base-actions a {
-    font-size: 9.5px;
+    font-size: 28px;
   }
 
   #origin {
@@ -2148,11 +1930,6 @@ strong {
 
   article figure {
     order: -1;
-  }
-
-  .archive-grid,
-  .cert-grid {
-    grid-template-columns: 1fr;
   }
 
   .record {

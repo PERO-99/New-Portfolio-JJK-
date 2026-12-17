@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  github,
-  profile,
-  projects,
-  resumeDownloadName,
-  resumePath,
-} from "./data";
+import { profile, projects } from "./data";
 
 const cast = ["geto", "toji", "mahito", "sukuna"];
 
@@ -59,13 +53,14 @@ export function Opening() {
             <span>Manjeet</span> <span>Kumar</span>
           </h1>
           <div className="meta">
-            <small>{profile.title} · Ranchi, India</small>
+            <small>{profile.title}</small>
             <small>{profile.highlights}</small>
           </div>
           <div className="base">
             <p>
-              Building autonomous AI agents, intelligent platforms and
-              practical solutions for real-world challenges.
+              Computer Science
+              <br />
+              AI &amp; Machine Learning
             </p>
             <a className="cta" href="#work">
               Explore my work
@@ -90,18 +85,6 @@ export function Opening() {
           alt=""
         />
         <span className="void-streaks" aria-hidden="true" />
-        <nav className="base-actions" aria-label="Quick actions">
-          <a href={resumePath} target="_blank" rel="noopener noreferrer">
-            View Resume ↗
-          </a>
-          <a href={resumePath} download={resumeDownloadName}>
-            Download Resume ↓
-          </a>
-          <a href={github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-          <a href="#contact">Contact ↓</a>
-        </nav>
         <aside>
           <a href="#origin">↓　Scroll to explore</a>
           <span>六眼　 /　 02</span>
