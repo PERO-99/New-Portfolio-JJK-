@@ -251,105 +251,78 @@ export function Engine() {
             },
           }),
         );
-      gsap.from("#work > p, #work > .links a", {
-        y: 24,
-        opacity: 0,
-        stagger: 0.05,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: "#work > .links",
-          start: "top 98%",
-          end: "top 78%",
-          scrub: true,
-        },
-      });
-      gsap.utils
-        .toArray<HTMLElement>("#work article")
-        .forEach((article, idx) => {
-          const even = idx % 2 === 1;
-          const content = article.querySelectorAll<HTMLElement>(":scope > div > *");
-          const copyCol = article.querySelector<HTMLElement>(":scope > div");
-          const fig = article.querySelector<HTMLElement>("figure");
-          const img = article.querySelector<HTMLElement>("figure img");
-          const proj = gsap.timeline({
-            scrollTrigger: {
-              trigger: article,
-              start: "top 95%",
-              end: "bottom 15%",
-              scrub: true,
+      gsap.utils.toArray<HTMLElement>("#work article").forEach((article) => {
+        const content = article.querySelectorAll<HTMLElement>(":scope > div > *");
+        const fig = article.querySelector<HTMLElement>("figure");
+        const frame = article.querySelector<HTMLElement>("figure .frame");
+        const caption = article.querySelector<HTMLElement>("figcaption");
+        const img = article.querySelector<HTMLElement>("figure .frame img");
+
+        const reveal = gsap.timeline({
+          scrollTrigger: {
+            trigger: article,
+            start: "top 86%",
+            end: "bottom 14%",
+            toggleActions: "play none none reverse",
+          },
+        });
+        if (content.length) {
+          reveal.from(
+            content,
+            {
+              y: 44,
+              opacity: 0,
+              duration: 0.72,
+              stagger: 0.08,
+              ease: "power3.out",
             },
-          });
-          proj.fromTo(
-            article,
-            { "--seal": 0 } as gsap.TweenVars,
-            { "--seal": 1, duration: 0.32, ease: "power2.out" } as gsap.TweenVars,
             0,
           );
-          if (content.length) {
-            proj.from(
-              content,
-              {
-                y: 36,
-                x: even ? 26 : -26,
-                opacity: 0,
-                duration: 0.24,
-                stagger: 0.035,
-                ease: "power2.out",
+        }
+        if (frame) {
+          reveal.from(
+            frame,
+            {
+              clipPath: "inset(0 0 100% 0)",
+              scale: 0.94,
+              opacity: 0,
+              duration: 0.88,
+              ease: "power3.out",
+            },
+            0.08,
+          );
+        }
+        if (caption) {
+          reveal.from(
+            caption,
+            {
+              y: 12,
+              opacity: 0,
+              duration: 0.55,
+              ease: "power2.out",
+            },
+            0.28,
+          );
+        }
+
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.14, yPercent: -6 },
+            {
+              scale: 1,
+              yPercent: 6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: article,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5,
               },
-              0.02,
-            );
-          }
-          if (fig) {
-            proj
-              .fromTo(
-                fig,
-                {
-                  clipPath: "inset(0 0 100% 0)",
-                  y: 64,
-                  scale: 0.9,
-                  rotationX: 8,
-                  rotationY: even ? 6 : -6,
-                  transformPerspective: 1100,
-                },
-                {
-                  clipPath: "inset(0 0 0% 0)",
-                  y: 0,
-                  scale: 1,
-                  rotationX: 0,
-                  rotationY: 0,
-                  duration: 0.36,
-                  ease: "power2.out",
-                },
-                0,
-              )
-              .to(
-                fig,
-                { y: -24, scale: 0.985, duration: 0.64, ease: "none" },
-                0.36,
-              );
-          }
-          if (img) {
-            proj
-              .fromTo(
-                img,
-                { scale: 1.18, yPercent: -4 },
-                { scale: 1.02, yPercent: 0, duration: 0.36, ease: "power2.out" },
-                0,
-              )
-              .to(
-                img,
-                { yPercent: 4, scale: 1.04, duration: 0.64, ease: "none" },
-                0.36,
-              );
-          }
-          if (copyCol) {
-            proj.to(
-              copyCol,
-              { y: 16, duration: 0.64, ease: "none" },
-              0.36,
-            );
-          }
-        });
+            },
+          );
+        }
+      });
       gsap.to(".strip", {
         xPercent: -4,
         scrollTrigger: { trigger: "#allies", scrub: true },

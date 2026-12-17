@@ -108,15 +108,9 @@ export default function Home() {
           </div>
 
           {projects.map((p, i) => (
-            <article
-              id={p.id}
-              key={p.id}
-              style={{ "--domain": p.accent } as React.CSSProperties}
-            >
+            <article id={p.id} key={p.id}>
               <div>
-                <small>
-                  Domain　/　0{i + 1} · {p.category}
-                </small>
+                <small>Domain　/　0{i + 1}</small>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <div className="tools">{p.technologies.join(" · ")}</div>

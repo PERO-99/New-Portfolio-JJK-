@@ -1283,14 +1283,7 @@ h1 span + span {
    ========================================================= */
 #work {
   background:
-    linear-gradient(
-      180deg,
-      rgba(3, 3, 7, 0.96),
-      rgba(8, 14, 32, 0.88) 25%,
-      rgba(5, 5, 8, 0.94) 60%,
-      rgba(16, 19, 43, 0.9) 85%,
-      #030307
-    ),
+    linear-gradient(180deg, #050508, #07070c 50%, #050508),
     url(/textures/dark-washi-paper.webp) center/512px repeat,
     var(--void);
   color: var(--white);
@@ -1309,41 +1302,13 @@ h1 span + span {
 
 .links a {
   padding: 14px 0;
-  border-bottom: 1px solid rgba(162, 169, 186, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.34);
   color: var(--white);
 }
 
 .links a:hover {
-  color: var(--domain, var(--ice));
-  border-color: var(--domain, var(--ice));
-}
-
-#pipeline-medic-five {
-  --domain: #398bff;
-}
-
-#project-vayu-zeta {
-  --domain: #2dd4bf;
-}
-
-#dost_ai {
-  --domain: #80dfff;
-}
-
-#security_monitor {
-  --domain: #d71935;
-}
-
-#gov_portal {
-  --domain: #818cf8;
-}
-
-#carbon_emission {
-  --domain: #10b981;
-}
-
-#hackathon_apps {
-  --domain: #8054f4;
+  color: var(--ice);
+  border-color: var(--ice);
 }
 
 article,
@@ -1353,8 +1318,7 @@ article,
   grid-template-columns: 39% 56%;
   gap: 5%;
   align-items: center;
-  border-top: 1px solid
-    color-mix(in srgb, var(--domain, #80dfff) 28%, rgba(245, 247, 252, 0.12));
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   min-height: 86svh;
   padding: 80px 0;
   scroll-margin-top: 65px;
@@ -1364,34 +1328,16 @@ article,
   overflow-x: clip;
 }
 
-#work article::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--domain, #80dfff),
-    color-mix(in srgb, var(--domain, #80dfff) 35%, transparent) 65%,
-    transparent
-  );
-  transform-origin: left;
-  transform: scaleX(var(--seal, 1));
-  pointer-events: none;
-}
-
-#work article:nth-of-type(even)::before {
-  transform-origin: right;
-}
-
 article small {
-  color: var(--domain, var(--ice));
+  color: var(--ice);
+}
+
+article h3 {
+  color: var(--white);
 }
 
 article p {
-  color: #e4e8f3;
+  color: var(--white);
 }
 
 article:nth-of-type(even) figure {
@@ -1404,29 +1350,12 @@ article:nth-of-type(even) {
 
 article figure {
   position: relative;
-  overflow: hidden;
-  padding: 10px;
-  background: linear-gradient(145deg, rgba(8, 14, 32, 0.8), rgba(3, 3, 7, 0.92));
-  border: 1px solid
-    color-mix(in srgb, var(--domain, #80dfff) 38%, rgba(245, 247, 252, 0.14));
-  box-shadow:
-    0 22px 48px rgba(3, 3, 7, 0.85),
-    0 0 38px color-mix(in srgb, var(--domain, #80dfff) 16%, transparent);
-  transition:
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-article figure:hover {
-  border-color: var(--domain, var(--ice));
-  box-shadow:
-    0 28px 56px rgba(3, 3, 7, 0.92),
-    0 0 54px color-mix(in srgb, var(--domain, #80dfff) 28%, transparent);
 }
 
 figure .frame {
   overflow: hidden;
-  background: #030307;
+  background: var(--void);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 figure img {
@@ -1434,13 +1363,12 @@ figure img {
   width: 100%;
   height: auto;
   will-change: transform;
-  transition: filter 0.35s ease;
 }
 
 figcaption,
 .tools {
   font: 14px/1.65 monospace;
-  color: var(--muted);
+  color: #bbc6dd;
   margin-top: 12px;
 }
 
