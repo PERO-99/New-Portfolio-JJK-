@@ -13,6 +13,7 @@ export function Skills() {
   const [, title, stack, , color] = skills[i];
   function select(n: number) {
     set(n);
+    window.dispatchEvent(new CustomEvent("skill-change", { detail: n }));
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       gsap.fromTo(
         ".skillText",
@@ -55,24 +56,23 @@ export function Skills() {
         <h3>{title}</h3>
         <p>{stack}</p>
       </div>
-      <Crow
-        message={
-          [
-            "Choose a technique",
-            "Build the interface",
-            "Connect the cloud",
-            "Explore the tools",
-          ][i]
-        }
-      />
     </section>
   );
 }
 export function Engine() {
   const menu = useRef<HTMLDialogElement>(null),
-    intro = useRef<HTMLDialogElement>(null);
+    intro = useRef<HTMLDialogElement>(null),
+    [zone, setZone] = useState("home"),
+    [skillIdx, setSkillIdx] = useState(0);
   useEffect(() => {
+    const onSkill = (e: Event) => {
+      const idx = (e as CustomEvent<number>).detail;
+      if (typeof idx === "number") setSkillIdx(idx);
+    };
+    window.addEventListener("skill-change", onSkill);
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    gsap.ticker.lagSmoothing(0);
     const mm = gsap.matchMedia();
     const gate = intro.current!;
     let done = false;
@@ -84,17 +84,23 @@ export function Engine() {
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            document.querySelector("header")!.dataset.current = e.target.id;
-            document.querySelectorAll("header a").forEach((a) => {
-              if (a.getAttribute("href") === "#" + e.target.id)
-                a.setAttribute("aria-current", "location");
-              else a.removeAttribute("aria-current");
-            });
+            const id = e.target.id || "passage";
+            setZone(id);
+            if (e.target.tagName === "SECTION") {
+              document.querySelector("header")!.dataset.current = id;
+              document.querySelectorAll("header a").forEach((a) => {
+                if (a.getAttribute("href") === "#" + id)
+                  a.setAttribute("aria-current", "location");
+                else a.removeAttribute("aria-current");
+              });
+            }
           }
         }),
       { rootMargin: "-35% 0px -55%" },
     );
-    document.querySelectorAll("section").forEach((s) => observer.observe(s));
+    document
+      .querySelectorAll("section, .passage")
+      .forEach((s) => observer.observe(s));
     function progress() {
       document.querySelector<HTMLElement>(".progress")!.style.transform =
         "scaleX(" +
@@ -156,28 +162,34 @@ export function Engine() {
         .to(".copy h1", { yPercent: -12, duration: 1 }, 0);
       const crow = gsap.timeline({
         scrollTrigger: {
-          trigger: "#skills",
-          start: "top 95%",
-          end: "bottom 21%",
-          scrub: 0.32,
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.45,
         },
         defaults: { ease: "sine.inOut" },
       });
       crow
         .fromTo(
           ".messenger",
-          { left: "110%", top: "8%", rotate: -14 },
-          { left: "54%", top: "30%", rotate: 4, duration: 2 },
+          { left: "86vw", top: "16vh", rotate: -10 },
+          { left: "20vw", top: "34vh", rotate: -8, duration: 1.4 },
+          0,
         )
-        .to(".messenger", { left: "43%", top: "45%", rotate: -8, duration: 2 })
-        .to(".messenger", { left: "38%", top: "58%", rotate: 4, duration: 2 })
-        .to(".messenger", {
-          left: "43%",
-          top: "67%",
-          rotate: -12,
-          duration: 1.5,
-        })
-        .to(".messenger", { left: "-25%", top: "69%", duration: 1.5 });
+        .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
+        .to(".messenger", { left: "58vw", top: "36vh", rotate: 6, duration: 1.4 })
+        .to(".messenger", { left: "40vw", top: "54vh", rotate: -10, duration: 1.4 })
+        .to(".messenger", { left: "16vw", top: "28vh", rotate: 10, duration: 1.2 })
+        .to(".raven", { scaleX: -1, duration: 0.15 }, "<+0.9")
+        .to(".messenger", { left: "78vw", top: "22vh", rotate: 8, duration: 2.2 })
+        .to(".raven", { scaleX: 1, duration: 0.15 })
+        .to(".messenger", { left: "88vw", top: "22vh", rotate: -8, duration: 1.4 })
+        .to(".messenger", { left: "14vw", top: "70vh", rotate: -12, duration: 1.8 })
+        .to(".raven", { scaleX: -1, duration: 0.15 })
+        .to(".messenger", { left: "76vw", top: "42vh", rotate: 9, duration: 1.6 })
+        .to(".raven", { scaleX: 1, duration: 0.15 })
+        .to(".messenger", { left: "26vw", top: "28vh", rotate: -7, duration: 1.2 })
+        .to(".messenger", { left: "74vw", top: "26vh", rotate: 5, duration: 1.2 });
       gsap.from(".watcher", {
         xPercent: -45,
         opacity: 0,
@@ -240,14 +252,14 @@ export function Engine() {
         .toArray<HTMLElement>("#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2")
         .forEach((el) =>
           gsap.from(el, {
-            clipPath: "inset(0 0 100% 0)",
-            y: 35,
+            y: 36,
+            opacity: 0,
             ease: "none",
             scrollTrigger: {
               trigger: el,
-              start: "top 98%",
-              end: "top 72%",
-              scrub: true,
+              start: "top 96%",
+              end: "top 74%",
+              scrub: 0.25,
             },
           }),
         );
@@ -260,7 +272,7 @@ export function Engine() {
           trigger: ".work-grid",
           start: "top 92%",
           end: "top 20%",
-          scrub: true,
+          scrub: 0.35,
         },
       });
       gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
@@ -268,20 +280,19 @@ export function Engine() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: "top 90%",
-            end: "bottom 15%",
-            toggleActions: "play none none reverse",
+            start: "top 96%",
+            end: "bottom 5%",
+            toggleActions: "play complete play reverse",
           },
         });
         tl.from(
           card,
           {
-            y: 72,
-            scale: 0.94,
+            y: 48,
             opacity: 0,
-            duration: 0.82,
-            delay: (i % 3) * 0.08,
-            ease: "power3.out",
+            duration: 0.65,
+            delay: (i % 3) * 0.06,
+            ease: "power2.out",
           },
           0,
         );
@@ -289,11 +300,12 @@ export function Engine() {
           tl.from(
             frame,
             {
-              clipPath: "inset(0 0 100% 0)",
-              duration: 0.9,
-              ease: "power3.out",
+              y: 18,
+              opacity: 0,
+              duration: 0.7,
+              ease: "power2.out",
             },
-            0.12,
+            0.08,
           );
         }
       });
@@ -304,9 +316,9 @@ export function Engine() {
       const finale = gsap.timeline({
         scrollTrigger: {
           trigger: "#contact",
-          start: "top 95%",
-          end: "top 10%",
-          scrub: true,
+          start: "top 96%",
+          end: "top 18%",
+          scrub: 0.35,
         },
         defaults: { ease: "none" },
       });
@@ -343,7 +355,9 @@ export function Engine() {
       "(min-width: 1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
       () => {
         const lenis = new Lenis({
-          lerp: 0.14,
+          lerp: 0.1,
+          smoothWheel: true,
+          wheelMultiplier: 1,
           anchors: false,
         });
         const tick = (t: number) => lenis.raf(t * 1000);
@@ -355,13 +369,38 @@ export function Engine() {
         };
       },
     );
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts.ready.then(refresh);
+    window.addEventListener("load", refresh);
+    const settleId = window.setTimeout(refresh, 350);
     return () => {
+      window.removeEventListener("skill-change", onSkill);
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(settleId);
       mm.revert();
       observer.disconnect();
       window.removeEventListener("scroll", progress);
     };
   }, []);
+  const crowMessage =
+    zone === "skills"
+      ? [
+          "Choose a technique",
+          "Build the interface",
+          "Connect the cloud",
+          "Explore the tools",
+        ][skillIdx]
+      : (
+          {
+            home: "Six Eyes awakened",
+            origin: "Jujutsu High — Origin",
+            passage: "Enter the corridor",
+            work: "05 Domain Expansions",
+            records: "Battles & Records",
+            allies: "Developer communities",
+            contact: "Beyond the limits",
+          }[zone] ?? "Scroll along"
+        );
   return (
     <>
       <a className="skip" href="#work">
@@ -412,6 +451,9 @@ export function Engine() {
           Resume ↗
         </a>
       </dialog>
+      <div className="crow-stage" aria-hidden="true">
+        <Crow message={crowMessage} />
+      </div>
     </>
   );
 }

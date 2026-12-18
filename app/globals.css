@@ -40,6 +40,7 @@ body::after {
   pointer-events: none;
   background: url(/effects/film-grain.webp) 0 0 / 256px 256px repeat;
   opacity: 0.045;
+  will-change: transform;
 }
 
 body:has(dialog[open]) {
@@ -897,13 +898,27 @@ h1 span + span {
   color: var(--muted);
 }
 
+.crow-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.35s ease;
+}
+
+body:has(.intro[open]) .crow-stage {
+  opacity: 0;
+}
+
 .messenger {
   position: absolute;
-  top: 30%;
-  left: 67%;
-  width: clamp(100px, 11vw, 180px);
+  top: 16vh;
+  left: 86vw;
+  width: clamp(90px, 9.5vw, 155px);
   pointer-events: none;
-  z-index: 4;
+  will-change: transform, left, top;
+  transform: translate3d(-50%, -50%, 0);
 }
 
 .call {
@@ -944,9 +959,7 @@ h1 span + span {
   width: 100%;
   overflow: visible;
   animation: glide 1.8s ease-in-out infinite;
-  filter:
-    drop-shadow(0 8px 14px rgba(3, 3, 7, 0.9))
-    drop-shadow(0 0 8px rgba(128, 223, 255, 0.34));
+  filter: drop-shadow(0 6px 12px rgba(3, 3, 7, 0.85));
 }
 
 .raven use {
@@ -991,6 +1004,10 @@ h1 span + span {
 .lens {
   perspective: 700px;
   background: radial-gradient(circle at 50% 45%, #10132b, #030307 70%);
+}
+
+.rail {
+  will-change: transform;
 }
 
 .rail,
@@ -1186,9 +1203,7 @@ h1 span + span {
   );
 }
 .bay:nth-child(2) .marker img {
-  filter:
-    drop-shadow(0 0 28px rgba(128, 84, 244, 0.55))
-    drop-shadow(0 10px 20px #030307);
+  filter: drop-shadow(0 0 24px rgba(128, 84, 244, 0.55));
 }
 .bay:nth-child(2) .marker span {
   background: #441598;
@@ -1205,9 +1220,7 @@ h1 span + span {
   );
 }
 .bay:nth-child(4) .marker img {
-  filter:
-    drop-shadow(0 0 24px rgba(120, 180, 170, 0.44))
-    drop-shadow(0 10px 20px #030307);
+  filter: drop-shadow(0 0 22px rgba(120, 180, 170, 0.44));
 }
 .bay:nth-child(4) .marker span {
   background: #1c3133;
@@ -1224,9 +1237,7 @@ h1 span + span {
   );
 }
 .bay:nth-child(6) .marker img {
-  filter:
-    drop-shadow(0 0 28px rgba(128, 84, 244, 0.6))
-    drop-shadow(0 10px 20px #030307);
+  filter: drop-shadow(0 0 24px rgba(128, 84, 244, 0.6));
 }
 .bay:nth-child(6) .marker span {
   background: #2f1b69;
@@ -1243,9 +1254,7 @@ h1 span + span {
   );
 }
 .bay:nth-child(8) .marker img {
-  filter:
-    drop-shadow(0 0 32px rgba(215, 25, 53, 0.68))
-    drop-shadow(0 10px 20px #030307);
+  filter: drop-shadow(0 0 28px rgba(215, 25, 53, 0.68));
 }
 .bay:nth-child(8) .marker span {
   background: #720b20;
