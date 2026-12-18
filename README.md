@@ -12,6 +12,7 @@
 
 <br />
 
+[![Live Deployment](https://img.shields.io/badge/Live_Demo-Vercel-050508?style=for-the-badge&logo=vercel&logoColor=80DFFF)](https://new-portfolio-jjk.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.5-050508?style=for-the-badge&logo=nextdotjs&logoColor=80DFFF)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3-050508?style=for-the-badge&logo=react&logoColor=80DFFF)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-050508?style=for-the-badge&logo=typescript&logoColor=80DFFF)](https://www.typescriptlang.org/)
@@ -22,7 +23,7 @@
 
 <br />
 
-[**Explore Live Portfolio (`manjeet.live`)** ↗](https://manjeet.live) &nbsp;·&nbsp; [**View ATS Resume (PDF)** ↗](./public/resume/Manjeet_Kumar_Resume_Updated.pdf) &nbsp;·&nbsp; [**GitHub** ↗](https://github.com/PERO-99) &nbsp;·&nbsp; [**LinkedIn** ↗](https://linkedin.com/in/manjeet-kumar-146a67393)
+[**Live Deployment (Vercel)** ↗](https://new-portfolio-jjk.vercel.app/) &nbsp;·&nbsp; [**Custom Domain (`manjeet.live`)** ↗](https://manjeet.live) &nbsp;·&nbsp; [**View ATS Resume (PDF)** ↗](./public/resume/Manjeet_Kumar_Resume_Updated.pdf) &nbsp;·&nbsp; [**GitHub** ↗](https://github.com/PERO-99) &nbsp;·&nbsp; [**LinkedIn** ↗](https://linkedin.com/in/manjeet-kumar-146a67393)
 
 <br />
 
