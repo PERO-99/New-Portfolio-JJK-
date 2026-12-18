@@ -249,12 +249,12 @@ export default function Home() {
           </h2>
           <p>
             I participate in competitive hackathons, developer builder days, and
-            technical workshops across Hack2Skill, Devfolio, Kaggle, MLH, Coding
-            Ninjas, GitHub Dev Days, Google Developer Events, and university
-            hackathons.
+            technical workshops across Hack2Skill, Devfolio, Devpost, Unstop,
+            HackCulture, HackerEarth, SheKunj, Kaggle, MLH, Coding Ninjas,
+            GitHub Dev Days, and university hackathons.
           </p>
           <div className="strip">
-            Hack2Skill　✦　Devfolio　✦　Kaggle　✦　MLH　✦　Coding Ninjas　✦　GitHub Dev Days
+            Hack2Skill　✦　Devfolio　✦　Devpost　✦　Unstop　✦　HackCulture　✦　HackerEarth　✦　SheKunj　✦　Kaggle　✦　MLH　✦　Coding Ninjas　✦　GitHub Dev Days
           </div>
         </section>
 

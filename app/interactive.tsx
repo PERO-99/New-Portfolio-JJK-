@@ -310,7 +310,7 @@ export function Engine() {
         }
       });
       gsap.to(".strip", {
-        xPercent: -4,
+        xPercent: -14,
         scrollTrigger: { trigger: "#allies", scrub: true },
       });
       const finale = gsap.timeline({

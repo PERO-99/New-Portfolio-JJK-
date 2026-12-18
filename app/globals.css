@@ -1718,7 +1718,7 @@ strong {
 
 .strip {
   white-space: nowrap;
-  font: 3.6vw Anton;
+  font: 2.6vw Anton;
   color: var(--ice);
   width: max-content;
   position: relative;
