@@ -264,52 +264,6 @@ export function Engine() {
             },
           }),
         );
-      gsap.to(".work-pin", {
-        scale: 0.84,
-        y: -32,
-        opacity: 0.14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".work-grid",
-          start: "top 92%",
-          end: "top 20%",
-          scrub: 0.35,
-        },
-      });
-      gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
-        const frame = card.querySelector<HTMLElement>(".dcard-frame");
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: "top 96%",
-            end: "bottom 5%",
-            toggleActions: "play complete play reverse",
-          },
-        });
-        tl.from(
-          card,
-          {
-            y: 48,
-            opacity: 0,
-            duration: 0.65,
-            delay: (i % 3) * 0.06,
-            ease: "power2.out",
-          },
-          0,
-        );
-        if (frame) {
-          tl.from(
-            frame,
-            {
-              y: 18,
-              opacity: 0,
-              duration: 0.7,
-              ease: "power2.out",
-            },
-            0.08,
-          );
-        }
-      });
       gsap.to(".strip", {
         xPercent: -14,
         scrollTrigger: { trigger: "#allies", scrub: true },
@@ -352,6 +306,98 @@ export function Engine() {
         close();
       };
     });
+    mm.add(
+      "(min-width: 801px) and (prefers-reduced-motion:no-preference)",
+      () => {
+        gsap.to(".work-pin", {
+          scale: 0.84,
+          y: -32,
+          opacity: 0.14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".work-grid",
+            start: "top 92%",
+            end: "top 20%",
+            scrub: 0.35,
+          },
+        });
+        gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
+          const frame = card.querySelector<HTMLElement>(".dcard-frame");
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: "top 96%",
+              end: "bottom 5%",
+              toggleActions: "play complete play reverse",
+            },
+          });
+          tl.from(
+            card,
+            {
+              y: 48,
+              opacity: 0,
+              duration: 0.65,
+              delay: (i % 3) * 0.06,
+              ease: "power2.out",
+            },
+            0,
+          );
+          if (frame) {
+            tl.from(
+              frame,
+              {
+                y: 18,
+                opacity: 0,
+                duration: 0.7,
+                ease: "power2.out",
+              },
+              0.08,
+            );
+          }
+        });
+      },
+    );
+    mm.add(
+      "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
+      () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".dcard");
+        const revealVisible = () => {
+          const cutoff = window.innerHeight * 0.98;
+          cards.forEach((c) => {
+            if (c.getBoundingClientRect().top <= cutoff) c.classList.add("is-in");
+          });
+        };
+        document.documentElement.classList.add("mob-anim");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (
+                entry.isIntersecting ||
+                entry.boundingClientRect.top <= window.innerHeight
+              ) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "40px 0px 40px 0px", threshold: 0.01 },
+        );
+        cards.forEach((c) => {
+          if (c.getBoundingClientRect().top <= window.innerHeight * 0.98) {
+            c.classList.add("is-in");
+          } else {
+            io.observe(c);
+          }
+        });
+        window.addEventListener("scroll", revealVisible, { passive: true });
+        return () => {
+          io.disconnect();
+          window.removeEventListener("scroll", revealVisible);
+          document.documentElement.classList.remove("mob-anim");
+          cards.forEach((c) => c.classList.remove("is-in"));
+        };
+      },
+    );
     mm.add(
       "(min-width: 1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
       () => {

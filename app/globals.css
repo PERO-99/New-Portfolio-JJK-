@@ -2136,6 +2136,23 @@ strong {
     clip-path: none;
   }
 
+  .dcard {
+    will-change: auto;
+  }
+
+  html.mob-anim .dcard {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.mob-anim .dcard.is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
   .record {
     display: flex;
     flex-direction: column;
