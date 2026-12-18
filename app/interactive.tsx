@@ -162,9 +162,10 @@ export function Engine() {
         .to(".copy h1", { yPercent: -12, duration: 1 }, 0);
       const crow = gsap.timeline({
         scrollTrigger: {
-          trigger: document.documentElement,
-          start: "top top",
-          end: "bottom bottom",
+          trigger: "#origin",
+          start: "top 85%",
+          endTrigger: "#allies",
+          end: "bottom 25%",
           scrub: 0.45,
         },
         defaults: { ease: "sine.inOut" },
@@ -172,7 +173,7 @@ export function Engine() {
       crow
         .fromTo(
           ".messenger",
-          { left: "86vw", top: "16vh", rotate: -10 },
+          { left: "105vw", top: "24vh", rotate: -10 },
           { left: "20vw", top: "34vh", rotate: -8, duration: 1.4 },
           0,
         )
@@ -188,8 +189,8 @@ export function Engine() {
         .to(".raven", { scaleX: -1, duration: 0.15 })
         .to(".messenger", { left: "76vw", top: "42vh", rotate: 9, duration: 1.6 })
         .to(".raven", { scaleX: 1, duration: 0.15 })
-        .to(".messenger", { left: "26vw", top: "28vh", rotate: -7, duration: 1.2 })
-        .to(".messenger", { left: "74vw", top: "26vh", rotate: 5, duration: 1.2 });
+        .to(".messenger", { left: "24vw", top: "28vh", rotate: -7, duration: 1.2 })
+        .to(".messenger", { left: "-15vw", top: "22vh", rotate: -12, duration: 1.0 });
       gsap.from(".watcher", {
         xPercent: -45,
         opacity: 0,
@@ -451,7 +452,11 @@ export function Engine() {
           Resume ↗
         </a>
       </dialog>
-      <div className="crow-stage" aria-hidden="true">
+      <div
+        className="crow-stage"
+        data-active={zone !== "home" && zone !== "contact" ? "true" : "false"}
+        aria-hidden="true"
+      >
         <Crow message={crowMessage} />
       </div>
     </>
