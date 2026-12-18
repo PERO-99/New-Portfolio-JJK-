@@ -96,11 +96,16 @@ export function Engine() {
             }
           }
         }),
-      { rootMargin: "-35% 0px -55%" },
+      { rootMargin: "-42% 0px -42% 0px" },
     );
     document
       .querySelectorAll("section, .passage")
       .forEach((s) => observer.observe(s));
+    document
+      .querySelectorAll<HTMLImageElement>(".marker img, .watcher, .squad img")
+      .forEach((img) => {
+        if (typeof img.decode === "function") img.decode().catch(() => {});
+      });
     function progress() {
       document.querySelector<HTMLElement>(".progress")!.style.transform =
         "scaleX(" +
@@ -154,64 +159,12 @@ export function Engine() {
             end: "bottom bottom",
             scrub: true,
           },
-          defaults: { ease: "none" },
+          defaults: { ease: "none", force3D: true },
         })
         .from(".band:nth-of-type(2)", { x: "120vw", duration: 0.64 }, 0)
         .from(".band:nth-of-type(3)", { x: "-120vw", duration: 0.64 }, 0.18)
         .to(".hero", { scale: 1.12, duration: 1 }, 0)
         .to(".copy h1", { yPercent: -12, duration: 1 }, 0);
-      const crow = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#origin",
-          start: "top 85%",
-          endTrigger: "#allies",
-          end: "bottom 25%",
-          scrub: 0.45,
-        },
-        defaults: { ease: "sine.inOut" },
-      });
-      crow
-        .fromTo(
-          ".messenger",
-          { left: "105vw", top: "24vh", rotate: -10 },
-          { left: "20vw", top: "34vh", rotate: -8, duration: 1.4 },
-          0,
-        )
-        .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
-        .to(".messenger", { left: "58vw", top: "36vh", rotate: 6, duration: 1.4 })
-        .to(".messenger", { left: "40vw", top: "54vh", rotate: -10, duration: 1.4 })
-        .to(".messenger", { left: "16vw", top: "28vh", rotate: 10, duration: 1.2 })
-        .to(".raven", { scaleX: -1, duration: 0.15 }, "<+0.9")
-        .to(".messenger", { left: "78vw", top: "22vh", rotate: 8, duration: 2.2 })
-        .to(".raven", { scaleX: 1, duration: 0.15 })
-        .to(".messenger", { left: "88vw", top: "22vh", rotate: -8, duration: 1.4 })
-        .to(".messenger", { left: "14vw", top: "70vh", rotate: -12, duration: 1.8 })
-        .to(".raven", { scaleX: -1, duration: 0.15 })
-        .to(".messenger", { left: "76vw", top: "42vh", rotate: 9, duration: 1.6 })
-        .to(".raven", { scaleX: 1, duration: 0.15 })
-        .to(".messenger", { left: "24vw", top: "28vh", rotate: -7, duration: 1.2 })
-        .to(".messenger", { left: "-15vw", top: "22vh", rotate: -12, duration: 1.0 });
-      gsap.from(".watcher", {
-        xPercent: -45,
-        opacity: 0,
-        scrollTrigger: {
-          trigger: "#origin",
-          start: "top 84%",
-          end: "top 34%",
-          scrub: true,
-        },
-      });
-      gsap.from(".squad img", {
-        yPercent: 38,
-        opacity: 0,
-        stagger: 0.15,
-        scrollTrigger: {
-          trigger: "#allies",
-          start: "top 83%",
-          end: "top 28%",
-          scrub: true,
-        },
-      });
       gsap.fromTo(
         ".door span",
         { opacity: 0 },
@@ -219,11 +172,7 @@ export function Engine() {
           opacity: 1,
           scrollTrigger: {
             trigger: ".passage",
-            start: () =>
-              document.querySelector<HTMLElement>(".passage")!.offsetTop +
-              (document.querySelector<HTMLElement>(".passage")!.offsetHeight -
-                innerHeight) *
-                0.96,
+            start: "88% bottom",
             end: "bottom bottom",
             scrub: true,
           },
@@ -236,12 +185,12 @@ export function Engine() {
           end: "bottom bottom",
           scrub: true,
         },
-        defaults: { ease: "none" },
+        defaults: { ease: "none", force3D: true },
       });
       fly
         .to(".rail", { z: 6300, duration: 10 }, 0)
-        .to(".rail", { rotationZ: 8, duration: 2 }, 0)
-        .to(".rail", { rotationZ: -8, duration: 4 }, 2)
+        .to(".rail", { rotationZ: 6, duration: 2 }, 0)
+        .to(".rail", { rotationZ: -6, duration: 4 }, 2)
         .to(".rail", { rotationZ: 0, duration: 3 }, 6)
         .to(".caption", { opacity: 0, duration: 1 }, 8);
       gsap.utils.toArray<HTMLElement>(".marker").forEach((el, i) => {
@@ -249,58 +198,6 @@ export function Engine() {
           .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.34 }, i * 2.56)
           .to(el, { opacity: 0, duration: 0.4 }, i * 2.62 + 1.62);
       });
-      gsap.utils
-        .toArray<HTMLElement>("#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2")
-        .forEach((el) =>
-          gsap.from(el, {
-            y: 36,
-            opacity: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 96%",
-              end: "top 74%",
-              scrub: 0.25,
-            },
-          }),
-        );
-      gsap.to(".strip", {
-        xPercent: -14,
-        scrollTrigger: { trigger: "#allies", scrub: true },
-      });
-      const finale = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#contact",
-          start: "top 96%",
-          end: "top 18%",
-          scrub: 0.35,
-        },
-        defaults: { ease: "none" },
-      });
-      finale
-        .fromTo(
-          ".void-finale-bg",
-          { scale: 1.24, opacity: 0.3 },
-          { scale: 1, opacity: 0.95, duration: 1 },
-          0,
-        )
-        .fromTo(
-          ".void-finale-rings",
-          { scale: 0.42, rotation: -36, opacity: 0.12 },
-          { scale: 1, rotation: 18, opacity: 0.9, duration: 1 },
-          0,
-        )
-        .fromTo(
-          ".void-finale-orb",
-          { scale: 0.25, opacity: 0.1 },
-          { scale: 1, opacity: 0.88, duration: 1 },
-          0,
-        )
-        .from(
-          "#contact > small, #contact .email, #contact .links, #contact .cta",
-          { y: 28, opacity: 0, stagger: 0.08, duration: 0.55 },
-          0.35,
-        );
       return () => {
         clearTimeout(timer);
         close();
@@ -309,6 +206,112 @@ export function Engine() {
     mm.add(
       "(min-width: 801px) and (prefers-reduced-motion:no-preference)",
       () => {
+        const crow = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#origin",
+            start: "top 85%",
+            endTrigger: "#allies",
+            end: "bottom 25%",
+            scrub: 0.45,
+          },
+          defaults: { ease: "sine.inOut" },
+        });
+        crow
+          .fromTo(
+            ".messenger",
+            { left: "105vw", top: "24vh", rotate: -10 },
+            { left: "20vw", top: "34vh", rotate: -8, duration: 1.4 },
+            0,
+          )
+          .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
+          .to(".messenger", { left: "58vw", top: "36vh", rotate: 6, duration: 1.4 })
+          .to(".messenger", { left: "40vw", top: "54vh", rotate: -10, duration: 1.4 })
+          .to(".messenger", { left: "16vw", top: "28vh", rotate: 10, duration: 1.2 })
+          .to(".raven", { scaleX: -1, duration: 0.15 }, "<+0.9")
+          .to(".messenger", { left: "78vw", top: "22vh", rotate: 8, duration: 2.2 })
+          .to(".raven", { scaleX: 1, duration: 0.15 })
+          .to(".messenger", { left: "88vw", top: "22vh", rotate: -8, duration: 1.4 })
+          .to(".messenger", { left: "14vw", top: "70vh", rotate: -12, duration: 1.8 })
+          .to(".raven", { scaleX: -1, duration: 0.15 })
+          .to(".messenger", { left: "76vw", top: "42vh", rotate: 9, duration: 1.6 })
+          .to(".raven", { scaleX: 1, duration: 0.15 })
+          .to(".messenger", { left: "24vw", top: "28vh", rotate: -7, duration: 1.2 })
+          .to(".messenger", { left: "-15vw", top: "22vh", rotate: -12, duration: 1.0 });
+        gsap.from(".watcher", {
+          xPercent: -45,
+          opacity: 0,
+          scrollTrigger: {
+            trigger: "#origin",
+            start: "top 84%",
+            end: "top 34%",
+            scrub: true,
+          },
+        });
+        gsap.from(".squad img", {
+          yPercent: 38,
+          opacity: 0,
+          stagger: 0.15,
+          scrollTrigger: {
+            trigger: "#allies",
+            start: "top 83%",
+            end: "top 28%",
+            scrub: true,
+          },
+        });
+        gsap.utils
+          .toArray<HTMLElement>(
+            "#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2",
+          )
+          .forEach((el) =>
+            gsap.from(el, {
+              y: 36,
+              opacity: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 96%",
+                end: "top 74%",
+                scrub: 0.25,
+              },
+            }),
+          );
+        gsap.to(".strip", {
+          xPercent: -14,
+          scrollTrigger: { trigger: "#allies", scrub: true },
+        });
+        const finale = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 96%",
+            end: "top 18%",
+            scrub: 0.35,
+          },
+          defaults: { ease: "none" },
+        });
+        finale
+          .fromTo(
+            ".void-finale-bg",
+            { scale: 1.24, opacity: 0.3 },
+            { scale: 1, opacity: 0.95, duration: 1 },
+            0,
+          )
+          .fromTo(
+            ".void-finale-rings",
+            { scale: 0.42, rotation: -36, opacity: 0.12 },
+            { scale: 1, rotation: 18, opacity: 0.9, duration: 1 },
+            0,
+          )
+          .fromTo(
+            ".void-finale-orb",
+            { scale: 0.25, opacity: 0.1 },
+            { scale: 1, opacity: 0.88, duration: 1 },
+            0,
+          )
+          .from(
+            "#contact > small, #contact .email, #contact .links, #contact .cta",
+            { y: 28, opacity: 0, stagger: 0.08, duration: 0.55 },
+            0.35,
+          );
         gsap.to(".work-pin", {
           scale: 0.84,
           y: -32,
@@ -360,6 +363,23 @@ export function Engine() {
     mm.add(
       "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
       () => {
+        gsap.fromTo(
+          ".messenger",
+          { left: "84vw", top: "24vh", rotate: -6 },
+          {
+            left: "84vw",
+            top: "72vh",
+            rotate: 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#origin",
+              start: "top 85%",
+              endTrigger: "#allies",
+              end: "bottom 25%",
+              scrub: 0.3,
+            },
+          },
+        );
         const cards = gsap.utils.toArray<HTMLElement>(".dcard");
         const revealVisible = () => {
           const cutoff = window.innerHeight * 0.98;

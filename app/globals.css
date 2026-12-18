@@ -2090,13 +2090,38 @@ strong {
     font-size: 11px;
   }
 
+  body::after {
+    display: none;
+  }
+
+  .void-clouds,
+  .void-particles,
+  .intro::before,
+  #home::after,
+  #contact::after {
+    animation: none !important;
+    mix-blend-mode: normal;
+  }
+
+  .petal:nth-child(n + 7) {
+    display: none;
+  }
+
   .messenger {
-    width: 56px;
+    width: 48px;
   }
 
   .call {
-    padding: 4px 6px;
-    font-size: 8px;
+    left: auto;
+    right: 0;
+    transform: translate(0, -90%);
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .call:after {
+    left: auto;
+    right: 16px;
   }
 
   .skillText {
@@ -2104,15 +2129,37 @@ strong {
   }
 
   .passage {
-    height: 410svh;
+    height: 320svh;
   }
 
   .lens {
-    perspective: 440px;
+    perspective: 480px;
+  }
+
+  .bay > div:not(.marker),
+  .roof {
+    box-shadow: none !important;
+  }
+
+  .bay i,
+  .bay b {
+    box-shadow: 0 0 22px 6px rgba(57, 139, 255, 0.55);
+  }
+
+  .marker {
+    transform-style: flat;
+    transform: translateZ(20px);
+    backface-visibility: hidden;
+  }
+
+  .marker img {
+    height: 310px;
+    width: 310px;
+    filter: none !important;
   }
 
   .marker strong {
-    font-size: 46px;
+    font-size: 44px;
   }
 
   .work-pin {
