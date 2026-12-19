@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Opening, Passage, Petals } from "./scenes";
+import { Opening, Passage } from "./scenes";
 import { Engine, Skills } from "./interactive";
 import {
   github,
@@ -61,7 +61,6 @@ export default function Home() {
       <main>
         <Opening />
         <section id="origin">
-          <Petals />
           <div>
             <small>03　/　起源 · {profile.location}</small>
             <h2>Origin</h2>
@@ -231,7 +230,6 @@ export default function Home() {
         </section>
 
         <section id="allies">
-          <Petals />
           <div className="squad" aria-hidden>
             {["choso", "todo", "nobara"].map((name) => (
               <Image
@@ -265,7 +263,6 @@ export default function Home() {
           <div className="void-finale-bg" aria-hidden="true" />
           <div className="void-finale-orb" aria-hidden="true" />
           <div className="void-finale-rings" aria-hidden="true" />
-          <Petals />
           <small>
             08　 /　 無量空処　 •　 Unlimited Void · {profile.location}
           </small>

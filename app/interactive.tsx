@@ -1,6 +1,6 @@
 "use client";
 import { Crow } from "./Crow";
-import { Petals } from "./scenes";
+import { CursedEmbers } from "./CursedEmbers";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -33,7 +33,6 @@ export function Skills() {
       data-skill={skills[i][0].toLowerCase().replace(/\s+/g, "-")}
       style={{ "--tone": color } as React.CSSProperties}
     >
-      <Petals />
       <small>04　 /　 術式</small>
       <h2>Cursed techniques</h2>
       <div className="selector">
@@ -62,6 +61,9 @@ export function Skills() {
 export function Engine() {
   const menu = useRef<HTMLDialogElement>(null),
     intro = useRef<HTMLDialogElement>(null),
+    flightRef = useRef<gsap.core.Tween | null>(null),
+    flightDirRef = useRef<1 | -1>(-1),
+    velRef = useRef(0),
     [zone, setZone] = useState("home"),
     [skillIdx, setSkillIdx] = useState(0);
   useEffect(() => {
@@ -114,13 +116,35 @@ export function Engine() {
         ")";
     }
     window.addEventListener("scroll", progress);
+    gsap.utils
+      .toArray<SVGPathElement>(".stage svg path")
+      .forEach((path) => {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = String(len);
+        path.style.strokeDashoffset = String(len);
+      });
+
     mm.add("(prefers-reduced-motion:no-preference)", () => {
       let timer = 0;
+      const revealLimitlessPaths = () =>
+        gsap.to(".stage svg path", {
+          strokeDashoffset: 0,
+          duration: 1.5,
+          stagger: 0.22,
+          ease: "power2.out",
+        });
+
       if (!location.hash && !scrollY && !sessionStorage.getItem("awaken")) {
         gate.showModal();
         sessionStorage.setItem("awaken", "1");
         const tl = gsap
-          .timeline({ paused: true, onComplete: close })
+          .timeline({
+            paused: true,
+            onComplete: () => {
+              close();
+              revealLimitlessPaths();
+            },
+          })
           .fromTo(
             ".sigil",
             { scaleY: 0.03, opacity: 0.3 },
@@ -139,6 +163,7 @@ export function Engine() {
         const skip = () => {
           tl.progress(1);
           close();
+          revealLimitlessPaths();
         };
         gate.onclick = skip;
         gate.oncancel = skip;
@@ -150,6 +175,8 @@ export function Engine() {
             if (!done) tl.play();
           })
           .catch(skip);
+      } else {
+        revealLimitlessPaths();
       }
       gsap
         .timeline({
@@ -164,7 +191,8 @@ export function Engine() {
         .from(".band:nth-of-type(2)", { x: "120vw", duration: 0.64 }, 0)
         .from(".band:nth-of-type(3)", { x: "-120vw", duration: 0.64 }, 0.18)
         .to(".hero", { scale: 1.12, duration: 1 }, 0)
-        .to(".copy h1", { yPercent: -12, duration: 1 }, 0);
+        .to(".copy h1", { yPercent: -12, duration: 1 }, 0)
+        .to(".stage svg", { yPercent: -8, duration: 1 }, 0);
       gsap.fromTo(
         ".door span",
         { opacity: 0 },
@@ -206,72 +234,46 @@ export function Engine() {
     mm.add(
       "(min-width: 801px) and (prefers-reduced-motion:no-preference)",
       () => {
-        const crow = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#origin",
-            start: "top 85%",
-            endTrigger: "#allies",
-            end: "bottom 25%",
-            scrub: 0.45,
-          },
-          defaults: { ease: "sine.inOut", force3D: true },
-        });
-        crow
-          .fromTo(
-            ".messenger",
-            { x: "105vw", y: "24vh", xPercent: -50, yPercent: -50, rotate: -10 },
-            { x: "20vw", y: "34vh", rotate: -8, duration: 1.4 },
-            0,
-          )
-          .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
-          .to(".messenger", { x: "58vw", y: "36vh", rotate: 6, duration: 1.4 })
-          .to(".messenger", { x: "40vw", y: "54vh", rotate: -10, duration: 1.4 })
-          .to(".messenger", { x: "16vw", y: "28vh", rotate: 10, duration: 1.2 })
-          .to(".raven", { scaleX: -1, duration: 0.15 }, "<+0.9")
-          .to(".messenger", { x: "78vw", y: "22vh", rotate: 8, duration: 2.2 })
-          .to(".raven", { scaleX: 1, duration: 0.15 })
-          .to(".messenger", { x: "88vw", y: "22vh", rotate: -8, duration: 1.4 })
-          .to(".messenger", { x: "14vw", y: "70vh", rotate: -12, duration: 1.8 })
-          .to(".raven", { scaleX: -1, duration: 0.15 })
-          .to(".messenger", { x: "76vw", y: "42vh", rotate: 9, duration: 1.6 })
-          .to(".raven", { scaleX: 1, duration: 0.15 })
-          .to(".messenger", { x: "24vw", y: "28vh", rotate: -7, duration: 1.2 })
-          .to(".messenger", { x: "-15vw", y: "22vh", rotate: -12, duration: 1.0 });
         gsap.from(".watcher", {
-          xPercent: -45,
+          xPercent: -26,
           opacity: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: "#origin",
-            start: "top 84%",
-            end: "top 34%",
-            scrub: true,
+            start: "top 78%",
+            once: true,
           },
         });
         gsap.from(".squad img", {
-          yPercent: 38,
+          yPercent: 26,
           opacity: 0,
-          stagger: 0.15,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: "#allies",
-            start: "top 83%",
-            end: "top 28%",
-            scrub: true,
+            start: "top 76%",
+            once: true,
           },
         });
         gsap.utils
           .toArray<HTMLElement>(
-            "#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2",
+            "#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2,#contact > small,#contact .email,#contact .links,#contact .cta",
           )
           .forEach((el) =>
             gsap.from(el, {
-              y: 36,
+              y: 30,
               opacity: 0,
-              ease: "none",
+              duration: 0.72,
+              ease: "power3.out",
+              clearProps: "transform",
               scrollTrigger: {
                 trigger: el,
-                start: "top 96%",
-                end: "top 74%",
-                scrub: 0.25,
+                start: "top 92%",
+                once: true,
               },
             }),
           );
@@ -306,11 +308,6 @@ export function Engine() {
             { scale: 0.25, opacity: 0.1 },
             { scale: 1, opacity: 0.88, duration: 1 },
             0,
-          )
-          .from(
-            "#contact > small, #contact .email, #contact .links, #contact .cta",
-            { y: 28, opacity: 0, stagger: 0.08, duration: 0.55 },
-            0.35,
           );
         gsap.to(".work-pin", {
           scale: 0.84,
@@ -329,19 +326,19 @@ export function Engine() {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: card,
-              start: "top 96%",
-              end: "bottom 5%",
-              toggleActions: "play complete play reverse",
+              start: "top 94%",
+              once: true,
             },
           });
           tl.from(
             card,
             {
-              y: 48,
+              y: 44,
               opacity: 0,
-              duration: 0.65,
-              delay: (i % 3) * 0.06,
-              ease: "power2.out",
+              duration: 0.72,
+              delay: (i % 3) * 0.07,
+              ease: "power3.out",
+              clearProps: "transform",
             },
             0,
           );
@@ -349,10 +346,11 @@ export function Engine() {
             tl.from(
               frame,
               {
-                y: 18,
+                y: 16,
                 opacity: 0,
-                duration: 0.7,
-                ease: "power2.out",
+                duration: 0.75,
+                ease: "power3.out",
+                clearProps: "transform",
               },
               0.08,
             );
@@ -363,32 +361,6 @@ export function Engine() {
     mm.add(
       "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
       () => {
-        const mobCrow = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#origin",
-            start: "top 85%",
-            endTrigger: "#allies",
-            end: "bottom 25%",
-            scrub: 0.3,
-          },
-          defaults: { ease: "sine.inOut", force3D: true },
-        });
-        mobCrow
-          .fromTo(
-            ".messenger",
-            { x: "84vw", y: "22vh", xPercent: -50, yPercent: -50, rotate: -10 },
-            { x: "22vw", y: "30vh", rotate: -6, duration: 1.5 },
-            0,
-          )
-          .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
-          .to(".raven", { scaleX: -1, duration: 0.12 })
-          .to(".messenger", { x: "80vw", y: "24vh", rotate: 8, duration: 1.8 })
-          .to(".raven", { scaleX: 1, duration: 0.12 })
-          .to(".messenger", { x: "22vw", y: "36vh", rotate: -8, duration: 1.8 })
-          .to(".raven", { scaleX: -1, duration: 0.12 })
-          .to(".messenger", { x: "80vw", y: "26vh", rotate: 8, duration: 1.8 })
-          .to(".raven", { scaleX: 1, duration: 0.12 })
-          .to(".messenger", { x: "20vw", y: "24vh", rotate: -8, duration: 1.5 });
         const cards = gsap.utils.toArray<HTMLElement>(".dcard");
         const revealVisible = () => {
           const cutoff = window.innerHeight * 0.98;
@@ -458,6 +430,99 @@ export function Engine() {
       window.removeEventListener("scroll", progress);
     };
   }, []);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    const onScrollVel = () => {
+      const now = performance.now();
+      const dt = Math.max(16, now - lastT);
+      const v = (Math.abs(window.scrollY - lastY) / dt) * 1000;
+      velRef.current = velRef.current * 0.7 + v * 0.3;
+      lastY = window.scrollY;
+      lastT = now;
+    };
+    window.addEventListener("scroll", onScrollVel, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollVel);
+  }, []);
+  useEffect(() => {
+    const activeZones = new Set([
+      "origin",
+      "skills",
+      "passage",
+      "work",
+      "records",
+      "allies",
+    ]);
+    const el = document.querySelector<HTMLElement>(".messenger");
+    const raven = document.querySelector<HTMLElement>(".raven");
+    const bubble = document.querySelector<HTMLElement>(".call");
+    if (!el || !raven || !bubble) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.opacity = "0";
+      return;
+    }
+    if (!activeZones.has(zone)) return;
+
+    let cancelled = false;
+    let settleId = 0;
+    const launch = () => {
+      if (cancelled) return;
+      if (flightRef.current?.isActive()) return;
+      const dir = flightDirRef.current;
+      flightDirRef.current = dir === -1 ? 1 : -1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mob = w <= 800;
+      const margin = mob ? 140 : 210;
+      const startX = dir === 1 ? -margin : w + margin;
+      const endX = dir === 1 ? w + margin : -margin;
+      const bandY = h * (dir === 1 ? 0.23 : 0.31);
+      const amp = mob ? 28 : 48;
+      const state = { p: 0 };
+
+      raven.style.transform = `scaleX(${dir === 1 ? -1 : 1})`;
+      flightRef.current = gsap.to(state, {
+        p: 1,
+        duration: mob ? 4.8 : 6.0,
+        ease: "none",
+        onUpdate: () => {
+          const p = state.p;
+          const x = startX + (endX - startX) * p;
+          const y = bandY + Math.sin(p * Math.PI * 2.2) * amp;
+          const rot = dir * Math.cos(p * Math.PI * 2.2) * 8;
+          const alpha =
+            p < 0.07 ? p / 0.07 : p > 0.92 ? Math.max(0, (1 - p) / 0.08) : 1;
+          const callAlpha =
+            p < 0.16
+              ? Math.max(0, (p - 0.05) / 0.11)
+              : p > 0.82
+                ? Math.max(0, (0.91 - p) / 0.09)
+                : 1;
+          el.style.opacity = String(alpha);
+          el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
+          bubble.style.opacity = String(callAlpha);
+        },
+        onComplete: () => {
+          el.style.opacity = "0";
+        },
+      });
+    };
+
+    const waitId = window.setTimeout(() => {
+      if (velRef.current <= 1200) {
+        launch();
+      } else {
+        settleId = window.setTimeout(launch, 340);
+      }
+    }, 180);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(waitId);
+      window.clearTimeout(settleId);
+    };
+  }, [zone]);
+  useEffect(() => () => { flightRef.current?.kill(); }, []);
   const crowMessage =
     zone === "skills"
       ? [
@@ -527,6 +592,7 @@ export function Engine() {
           Resume ↗
         </a>
       </dialog>
+      <CursedEmbers zone={zone} paused={zone === "passage"} />
       <div
         className="crow-stage"
         data-active={zone !== "home" && zone !== "contact" ? "true" : "false"}
