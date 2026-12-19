@@ -23,12 +23,15 @@ export function Petals() {
 }
 
 export function Opening() {
+  const first = Array.from("Manjeet");
+  const last = Array.from("Kumar");
   return (
     <section id="home">
       <div className="stage">
         <span className="void-clouds" aria-hidden="true" />
-        <span className="void-ring" aria-hidden="true" />
+        <span className="void-ring" data-depth="14" aria-hidden="true" />
         <svg
+          data-depth="10"
           aria-hidden="true"
           viewBox="0 0 1400 800"
           preserveAspectRatio="none"
@@ -49,8 +52,31 @@ export function Opening() {
           />
         </svg>
         <div className="copy">
-          <h1>
-            <span>Manjeet</span> <span>Kumar</span>
+          <h1 data-depth="18">
+            <span>
+              {first.map((c, idx) => (
+                <span
+                  key={idx}
+                  className="hero-ch"
+                  style={{ animationDelay: `${(-0.28 * idx).toFixed(2)}s` }}
+                >
+                  {c}
+                </span>
+              ))}
+            </span>{" "}
+            <span>
+              {last.map((c, idx) => (
+                <span
+                  key={idx}
+                  className="hero-ch"
+                  style={{
+                    animationDelay: `${(-0.28 * (idx + first.length)).toFixed(2)}s`,
+                  }}
+                >
+                  {c}
+                </span>
+              ))}
+            </span>
           </h1>
           <div className="meta">
             <small>{profile.title}</small>
@@ -71,19 +97,23 @@ export function Opening() {
           "AI ENGINEERING　✦　FULL-STACK　✦　HACKATHONS　✦　",
           "THE SIX EYES　✦　無下限　✦　LIMITLESS　✦　",
         ].map((s) => (
-          <div key={s} className="band" aria-hidden>
+          <div key={s} className="band" data-depth="24" aria-hidden>
             {s.repeat(12)}
           </div>
         ))}
-        <Image
-          className="hero"
-          width={500}
-          height={500}
-          priority
-          unoptimized
-          src="/gojo.webp"
-          alt=""
-        />
+        <div className="hero-depth" data-depth="-18">
+          <div className="hero-breathe">
+            <Image
+              className="hero"
+              width={500}
+              height={500}
+              priority
+              unoptimized
+              src="/gojo.webp"
+              alt=""
+            />
+          </div>
+        </div>
         <span className="void-streaks" aria-hidden="true" />
         <aside>
           <a href="#origin">↓　Scroll to explore</a>

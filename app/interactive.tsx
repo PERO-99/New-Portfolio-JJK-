@@ -137,6 +137,8 @@ export function Engine() {
       if (!location.hash && !scrollY && !sessionStorage.getItem("awaken")) {
         gate.showModal();
         sessionStorage.setItem("awaken", "1");
+        const heroChars = gsap.utils.toArray<HTMLElement>(".hero-ch");
+        const mid = (heroChars.length - 1) * 0.5;
         const tl = gsap
           .timeline({
             paused: true,
@@ -156,9 +158,28 @@ export function Engine() {
             ease: "power3.inOut",
           })
           .from(
-            "h1 span,.copy p,.copy .cta",
-            { y: 32, opacity: 0, stagger: 0.08, duration: 0.48 },
+            heroChars,
+            {
+              yPercent: 110,
+              xPercent: (i: number) => (i - mid) * 24,
+              opacity: 0,
+              stagger: { each: 0.032, from: "center" },
+              duration: 0.95,
+              ease: "expo.out",
+              clearProps: "transform,opacity",
+            },
             1.21,
+          )
+          .from(
+            ".copy p,.copy .cta",
+            {
+              y: 32,
+              opacity: 0,
+              stagger: 0.08,
+              duration: 0.48,
+              clearProps: "transform,opacity",
+            },
+            1.28,
           );
         const skip = () => {
           tl.progress(1);
@@ -259,9 +280,64 @@ export function Engine() {
             once: true,
           },
         });
+        const splitWordsAndChars = (heading: HTMLElement): HTMLElement[] => {
+          if (heading.dataset.split === "1") {
+            return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
+          }
+          const nodes = Array.from(heading.childNodes);
+          const frag = document.createDocumentFragment();
+          for (const node of nodes) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const parts = (node.textContent ?? "").split(/(\s+)/);
+              for (const part of parts) {
+                if (!part) continue;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const word = document.createElement("span");
+                  word.className = "word";
+                  for (const glyph of Array.from(part)) {
+                    const ch = document.createElement("span");
+                    ch.className = "ch";
+                    ch.textContent = glyph;
+                    word.appendChild(ch);
+                  }
+                  frag.appendChild(word);
+                }
+              }
+            } else {
+              frag.appendChild(node.cloneNode(true));
+            }
+          }
+          heading.replaceChildren(frag);
+          heading.dataset.split = "1";
+          return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
+        };
         gsap.utils
           .toArray<HTMLElement>(
-            "#origin p,#origin h2,#skills h2,#records h2,.record,#allies h2,#contact h2,#contact > small,#contact .email,#contact .links,#contact .cta",
+            "#origin h2,#skills h2,#records h2,#allies h2,#contact h2",
+          )
+          .forEach((heading) => {
+            const chars = splitWordsAndChars(heading);
+            if (!chars.length) return;
+            gsap.from(chars, {
+              yPercent: 100,
+              rotation: 8,
+              opacity: 0,
+              stagger: 0.018,
+              duration: 0.8,
+              ease: "power4.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: heading,
+                start: "top 88%",
+                once: true,
+              },
+            });
+          });
+        gsap.utils
+          .toArray<HTMLElement>(
+            "#origin p,.record,#contact > small,#contact .email,#contact .links,#contact .cta",
           )
           .forEach((el) =>
             gsap.from(el, {
@@ -403,7 +479,7 @@ export function Engine() {
       "(min-width: 1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
       () => {
         const lenis = new Lenis({
-          lerp: 0.1,
+          lerp: 0.085,
           smoothWheel: true,
           wheelMultiplier: 1,
           anchors: false,
@@ -414,6 +490,43 @@ export function Engine() {
         return () => {
           gsap.ticker.remove(tick);
           lenis.destroy();
+        };
+      },
+    );
+    mm.add(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion:no-preference)",
+      () => {
+        const depthLayers = gsap.utils
+          .toArray<HTMLElement>(".stage [data-depth]")
+          .map((el) => ({
+            depth: Number(el.dataset.depth || 0),
+            qx: gsap.quickTo(el, "x", { duration: 1.0, ease: "power3.out" }),
+            qy: gsap.quickTo(el, "y", { duration: 1.0, ease: "power3.out" }),
+          }));
+        if (!depthLayers.length) return;
+        const onMove = (e: PointerEvent) => {
+          if (e.pointerType === "touch") return;
+          if (window.scrollY > window.innerHeight * 1.1) return;
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          for (const layer of depthLayers) {
+            layer.qx(nx * layer.depth);
+            layer.qy(ny * layer.depth * 0.6);
+          }
+        };
+        const onLeave = () => {
+          for (const layer of depthLayers) {
+            layer.qx(0);
+            layer.qy(0);
+          }
+        };
+        window.addEventListener("pointermove", onMove, { passive: true });
+        document.documentElement.addEventListener("mouseleave", onLeave, {
+          passive: true,
+        });
+        return () => {
+          window.removeEventListener("pointermove", onMove);
+          document.documentElement.removeEventListener("mouseleave", onLeave);
         };
       },
     );
