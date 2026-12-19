@@ -167,11 +167,18 @@ export function Passage() {
             );
           })}
           <div className="door">
-            <span>
-              Domain
-              <br />
-              Expansions
-            </span>
+            <div className="door-portal" />
+            <div className="door-lintel" />
+            <div className="door-leaf door-left" />
+            <div className="door-leaf door-right" />
+            <div className="door-heading">
+              <em className="door-kicker">The doors open on</em>
+              <span>
+                Domain
+                <br />
+                Expansions
+              </span>
+            </div>
           </div>
         </div>
         <div className="caption">領域展開　/　Selected projects</div>

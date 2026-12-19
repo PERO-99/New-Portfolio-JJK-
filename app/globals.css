@@ -1320,16 +1320,100 @@ body:has(.intro[open]) .crow-stage {
 
 .door {
   transform: translateZ(-7120px);
-  background:
-    linear-gradient(180deg, rgba(3, 3, 7, 0.38), rgba(114, 11, 32, 0.8)),
-    url(/shrine.webp) center/cover;
-  box-shadow: 0 0 0 30px #030307;
+  overflow: hidden;
+  background: #050508;
 }
 
-.door span {
-  margin-top: 380px;
+.door-portal {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(255, 58, 92, 0.72),
+      rgba(128, 84, 244, 0.34) 45%,
+      rgba(5, 5, 8, 0.94) 84%
+    ),
+    url(/shrine.webp) center/cover;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.door-lintel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  z-index: 5;
+  background: linear-gradient(180deg, #040407 0%, #140812 100%);
+  border-bottom: 4px solid #d71935;
+}
+
+.door-leaf {
+  position: absolute;
+  top: 66px;
+  bottom: 0;
+  width: 50.4%;
+  z-index: 3;
+  will-change: transform;
+  backface-visibility: hidden;
+  background-color: #0b0710;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(4, 4, 7, 0.92) 0 10px,
+      transparent 10px 104px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(4, 4, 7, 0.92) 0 10px,
+      transparent 10px 104px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(128, 84, 244, 0.34),
+      rgba(215, 25, 53, 0.38) 65%,
+      rgba(12, 8, 16, 0.92)
+    );
+}
+
+.door-left {
+  left: 0;
+  border-right: 12px solid #050508;
+  box-shadow: inset -4px 0 0 rgba(215, 25, 53, 0.55);
+}
+
+.door-right {
+  right: 0;
+  border-left: 12px solid #050508;
+  box-shadow: inset 4px 0 0 rgba(215, 25, 53, 0.55);
+}
+
+.door-heading {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  will-change: transform, opacity;
+}
+
+.door-kicker {
+  font: 700 18px monospace;
+  font-style: normal;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ff9eb0;
+}
+
+.door-heading span {
   font-size: 76px;
-  text-shadow: 0 6px 28px rgba(215, 25, 53, 0.65);
+  line-height: 0.94;
+  color: var(--white);
+  text-shadow: 0 6px 28px rgba(215, 25, 53, 0.72);
 }
 
 .caption {
@@ -2194,40 +2278,44 @@ strong {
     backface-visibility: hidden;
   }
 
-  .bay:nth-child(-n + 2) > div:not(.marker):not(.roof):not(.floor),
-  .bay:nth-child(n + 3):nth-child(-n + 6) > div:not(.marker):not(.roof):not(.floor),
-  .bay:nth-child(n + 7):nth-child(-n + 8) > div:not(.marker):not(.roof):not(.floor),
-  .bay:nth-child(9) > div:not(.marker):not(.roof):not(.floor) {
+  .bay:nth-child(-n + 2) > div:not(.marker):not(.roof):not(.floor) {
     background-image:
       repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      linear-gradient(180deg, rgba(16, 22, 48, 0.78), rgba(5, 5, 8, 0.94));
+      linear-gradient(180deg, rgba(16, 22, 48, 0.82), rgba(5, 5, 8, 0.94));
   }
 
   .bay:nth-child(n + 3):nth-child(-n + 6) > div:not(.marker):not(.roof):not(.floor) {
     background-image:
       repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      linear-gradient(180deg, rgba(54, 24, 112, 0.65), rgba(5, 5, 8, 0.94));
+      linear-gradient(180deg, rgba(54, 24, 112, 0.72), rgba(5, 5, 8, 0.94));
   }
 
   .bay:nth-child(n + 7) > div:not(.marker):not(.roof):not(.floor) {
     background-image:
       repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
-      linear-gradient(180deg, rgba(108, 16, 36, 0.68), rgba(5, 5, 8, 0.95));
+      linear-gradient(180deg, rgba(108, 16, 36, 0.74), rgba(5, 5, 8, 0.95));
   }
 
   .floor,
   .bay:nth-child(n + 7) .floor {
-    background-image:
-      repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.5) 0 2px, transparent 2px 72px),
-      linear-gradient(180deg, rgba(14, 14, 24, 0.85), rgba(4, 4, 8, 0.96)) !important;
+    background-image: linear-gradient(
+      180deg,
+      rgba(16, 16, 28, 0.86),
+      rgba(4, 4, 8, 0.96)
+    ) !important;
   }
 
   .bay i,
   .bay b {
-    box-shadow: 0 0 18px 4px rgba(57, 139, 255, 0.45);
+    box-shadow: none !important;
+  }
+
+  .door-heading span {
+    font-size: 62px;
+  }
+
+  .door-kicker {
+    font-size: 14px;
   }
 
   .marker {
@@ -2250,6 +2338,7 @@ strong {
     position: relative;
     top: 0;
     padding: 18px 0 28px;
+    will-change: auto;
   }
 
   .work-grid {
@@ -2269,19 +2358,11 @@ strong {
 
   .dcard {
     will-change: auto;
+    border-radius: 2px;
   }
 
-  html.mob-anim .dcard {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    transition:
-      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  html.mob-anim .dcard.is-in {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+  .selector button.is-on {
+    border-color: rgba(128, 223, 255, 0.45);
   }
 
   .record {

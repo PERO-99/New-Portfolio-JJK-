@@ -214,19 +214,6 @@ export function Engine() {
         .to(".hero", { scale: 1.12, duration: 1 }, 0)
         .to(".copy h1", { yPercent: -12, duration: 1 }, 0)
         .to(".stage svg", { yPercent: -8, duration: 1 }, 0);
-      gsap.fromTo(
-        ".door span",
-        { opacity: 0 },
-        {
-          opacity: 1,
-          scrollTrigger: {
-            trigger: ".passage",
-            start: "88% bottom",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        },
-      );
       const fly = gsap.timeline({
         scrollTrigger: {
           trigger: ".passage",
@@ -237,15 +224,217 @@ export function Engine() {
         defaults: { ease: "none", force3D: true },
       });
       fly
-        .to(".rail", { z: 6300, duration: 10 }, 0)
+        .to(".rail", { z: 6420, duration: 10 }, 0)
         .to(".rail", { rotationZ: 6, duration: 2 }, 0)
         .to(".rail", { rotationZ: -6, duration: 4 }, 2)
         .to(".rail", { rotationZ: 0, duration: 3 }, 6)
-        .to(".caption", { opacity: 0, duration: 1 }, 8);
+        .to(".caption", { opacity: 0, duration: 0.8 }, 7.5)
+        .fromTo(
+          ".door-left",
+          { xPercent: 0 },
+          { xPercent: -102, ease: "power2.inOut", duration: 1.95 },
+          8.0,
+        )
+        .fromTo(
+          ".door-right",
+          { xPercent: 0 },
+          { xPercent: 102, ease: "power2.inOut", duration: 1.95 },
+          8.0,
+        )
+        .fromTo(
+          ".door-portal",
+          { scale: 0.84, opacity: 0.35 },
+          { scale: 1.08, opacity: 1, ease: "power2.out", duration: 1.95 },
+          8.0,
+        )
+        .fromTo(
+          ".door-heading",
+          { opacity: 0, scale: 0.86, y: 24 },
+          { opacity: 1, scale: 1, y: 0, ease: "power2.out", duration: 1.5 },
+          8.35,
+        );
       gsap.utils.toArray<HTMLElement>(".marker").forEach((el, i) => {
         fly
-          .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.34 }, i * 2.56)
-          .to(el, { opacity: 0, duration: 0.4 }, i * 2.62 + 1.62);
+          .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.34 }, i * 2.18)
+          .to(el, { opacity: 0, duration: 0.38 }, i * 2.18 + 1.55);
+      });
+      gsap.from(".watcher", {
+        xPercent: -18,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#origin",
+          start: "top 86%",
+          once: true,
+        },
+      });
+      gsap.from(".squad img", {
+        yPercent: 24,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#allies",
+          start: "top 86%",
+          once: true,
+        },
+      });
+      const splitWordsAndChars = (heading: HTMLElement): HTMLElement[] => {
+        if (heading.dataset.split === "1") {
+          return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
+        }
+        const nodes = Array.from(heading.childNodes);
+        const frag = document.createDocumentFragment();
+        for (const node of nodes) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const parts = (node.textContent ?? "").split(/(\s+)/);
+            for (const part of parts) {
+              if (!part) continue;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const word = document.createElement("span");
+                word.className = "word";
+                for (const glyph of Array.from(part)) {
+                  const ch = document.createElement("span");
+                  ch.className = "ch";
+                  ch.textContent = glyph;
+                  word.appendChild(ch);
+                }
+                frag.appendChild(word);
+              }
+            }
+          } else {
+            frag.appendChild(node.cloneNode(true));
+          }
+        }
+        heading.replaceChildren(frag);
+        heading.dataset.split = "1";
+        return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
+      };
+      gsap.utils
+        .toArray<HTMLElement>(
+          "#origin h2,#skills h2,#records h2,#allies h2,#contact h2",
+        )
+        .forEach((heading) => {
+          const chars = splitWordsAndChars(heading);
+          if (!chars.length) return;
+          gsap.from(chars, {
+            yPercent: 100,
+            rotation: 8,
+            opacity: 0,
+            stagger: 0.018,
+            duration: 0.8,
+            ease: "power4.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 92%",
+              once: true,
+            },
+          });
+        });
+      gsap.from(".selector button", {
+        y: 28,
+        opacity: 0,
+        stagger: 0.06,
+        duration: 0.55,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ".selector",
+          start: "top 90%",
+          once: true,
+        },
+      });
+      gsap.utils
+        .toArray<HTMLElement>(
+          "#origin p,.record,#contact > small,#contact .email,#contact .links,#contact .cta",
+        )
+        .forEach((el) =>
+          gsap.from(el, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 95%",
+              once: true,
+            },
+          }),
+        );
+      gsap.to(".strip", {
+        xPercent: -14,
+        scrollTrigger: { trigger: "#allies", scrub: true },
+      });
+      const finale = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#contact",
+          start: "top 96%",
+          end: "top 18%",
+          scrub: 0.35,
+        },
+        defaults: { ease: "none" },
+      });
+      finale
+        .fromTo(
+          ".void-finale-bg",
+          { scale: 1.24, opacity: 0.3 },
+          { scale: 1, opacity: 0.95, duration: 1 },
+          0,
+        )
+        .fromTo(
+          ".void-finale-rings",
+          { scale: 0.42, rotation: -36, opacity: 0.12 },
+          { scale: 1, rotation: 18, opacity: 0.9, duration: 1 },
+          0,
+        )
+        .fromTo(
+          ".void-finale-orb",
+          { scale: 0.25, opacity: 0.1 },
+          { scale: 1, opacity: 0.88, duration: 1 },
+          0,
+        );
+      gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
+        const frame = card.querySelector<HTMLElement>(".dcard-frame");
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 96%",
+            once: true,
+          },
+        });
+        tl.from(
+          card,
+          {
+            y: 36,
+            opacity: 0,
+            duration: 0.65,
+            delay: window.innerWidth > 800 ? (i % 3) * 0.06 : 0,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          0,
+        );
+        if (frame) {
+          tl.from(
+            frame,
+            {
+              y: 14,
+              opacity: 0,
+              duration: 0.65,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+            0.06,
+          );
+        }
       });
       return () => {
         clearTimeout(timer);
@@ -255,136 +444,6 @@ export function Engine() {
     mm.add(
       "(min-width: 801px) and (prefers-reduced-motion:no-preference)",
       () => {
-        gsap.from(".watcher", {
-          xPercent: -26,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: "#origin",
-            start: "top 78%",
-            once: true,
-          },
-        });
-        gsap.from(".squad img", {
-          yPercent: 26,
-          opacity: 0,
-          stagger: 0.12,
-          duration: 0.8,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: "#allies",
-            start: "top 76%",
-            once: true,
-          },
-        });
-        const splitWordsAndChars = (heading: HTMLElement): HTMLElement[] => {
-          if (heading.dataset.split === "1") {
-            return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
-          }
-          const nodes = Array.from(heading.childNodes);
-          const frag = document.createDocumentFragment();
-          for (const node of nodes) {
-            if (node.nodeType === Node.TEXT_NODE) {
-              const parts = (node.textContent ?? "").split(/(\s+)/);
-              for (const part of parts) {
-                if (!part) continue;
-                if (/^\s+$/.test(part)) {
-                  frag.appendChild(document.createTextNode(part));
-                } else {
-                  const word = document.createElement("span");
-                  word.className = "word";
-                  for (const glyph of Array.from(part)) {
-                    const ch = document.createElement("span");
-                    ch.className = "ch";
-                    ch.textContent = glyph;
-                    word.appendChild(ch);
-                  }
-                  frag.appendChild(word);
-                }
-              }
-            } else {
-              frag.appendChild(node.cloneNode(true));
-            }
-          }
-          heading.replaceChildren(frag);
-          heading.dataset.split = "1";
-          return Array.from(heading.querySelectorAll<HTMLElement>(".ch"));
-        };
-        gsap.utils
-          .toArray<HTMLElement>(
-            "#origin h2,#skills h2,#records h2,#allies h2,#contact h2",
-          )
-          .forEach((heading) => {
-            const chars = splitWordsAndChars(heading);
-            if (!chars.length) return;
-            gsap.from(chars, {
-              yPercent: 100,
-              rotation: 8,
-              opacity: 0,
-              stagger: 0.018,
-              duration: 0.8,
-              ease: "power4.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: heading,
-                start: "top 88%",
-                once: true,
-              },
-            });
-          });
-        gsap.utils
-          .toArray<HTMLElement>(
-            "#origin p,.record,#contact > small,#contact .email,#contact .links,#contact .cta",
-          )
-          .forEach((el) =>
-            gsap.from(el, {
-              y: 30,
-              opacity: 0,
-              duration: 0.72,
-              ease: "power3.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 92%",
-                once: true,
-              },
-            }),
-          );
-        gsap.to(".strip", {
-          xPercent: -14,
-          scrollTrigger: { trigger: "#allies", scrub: true },
-        });
-        const finale = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#contact",
-            start: "top 96%",
-            end: "top 18%",
-            scrub: 0.35,
-          },
-          defaults: { ease: "none" },
-        });
-        finale
-          .fromTo(
-            ".void-finale-bg",
-            { scale: 1.24, opacity: 0.3 },
-            { scale: 1, opacity: 0.95, duration: 1 },
-            0,
-          )
-          .fromTo(
-            ".void-finale-rings",
-            { scale: 0.42, rotation: -36, opacity: 0.12 },
-            { scale: 1, rotation: 18, opacity: 0.9, duration: 1 },
-            0,
-          )
-          .fromTo(
-            ".void-finale-orb",
-            { scale: 0.25, opacity: 0.1 },
-            { scale: 1, opacity: 0.88, duration: 1 },
-            0,
-          );
         gsap.to(".work-pin", {
           scale: 0.84,
           y: -32,
@@ -397,82 +456,31 @@ export function Engine() {
             scrub: 0.35,
           },
         });
-        gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
-          const frame = card.querySelector<HTMLElement>(".dcard-frame");
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: card,
-              start: "top 94%",
-              once: true,
-            },
-          });
-          tl.from(
-            card,
-            {
-              y: 44,
-              opacity: 0,
-              duration: 0.72,
-              delay: (i % 3) * 0.07,
-              ease: "power3.out",
-              clearProps: "transform",
-            },
-            0,
-          );
-          if (frame) {
-            tl.from(
-              frame,
-              {
-                y: 16,
-                opacity: 0,
-                duration: 0.75,
-                ease: "power3.out",
-                clearProps: "transform",
-              },
-              0.08,
-            );
-          }
-        });
       },
     );
     mm.add(
       "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
       () => {
-        const cards = gsap.utils.toArray<HTMLElement>(".dcard");
-        const revealVisible = () => {
-          const cutoff = window.innerHeight * 0.98;
-          cards.forEach((c) => {
-            if (c.getBoundingClientRect().top <= cutoff) c.classList.add("is-in");
-          });
-        };
-        document.documentElement.classList.add("mob-anim");
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (
-                entry.isIntersecting ||
-                entry.boundingClientRect.top <= window.innerHeight
-              ) {
-                entry.target.classList.add("is-in");
-                io.unobserve(entry.target);
-              }
-            });
+        gsap.from(".work-pin", {
+          y: 26,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".work-pin",
+            start: "top 94%",
+            once: true,
           },
-          { rootMargin: "40px 0px 40px 0px", threshold: 0.01 },
-        );
-        cards.forEach((c) => {
-          if (c.getBoundingClientRect().top <= window.innerHeight * 0.98) {
-            c.classList.add("is-in");
-          } else {
-            io.observe(c);
-          }
         });
-        window.addEventListener("scroll", revealVisible, { passive: true });
-        return () => {
-          io.disconnect();
-          window.removeEventListener("scroll", revealVisible);
-          document.documentElement.classList.remove("mob-anim");
-          cards.forEach((c) => c.classList.remove("is-in"));
-        };
+        gsap.utils.toArray<HTMLElement>(".selector button").forEach((btn) => {
+          ScrollTrigger.create({
+            trigger: btn,
+            start: "top 58%",
+            end: "bottom 58%",
+            toggleClass: { targets: btn, className: "is-on" },
+          });
+        });
       },
     );
     mm.add(
