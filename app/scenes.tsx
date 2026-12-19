@@ -124,8 +124,8 @@ export function Passage() {
                       loading="eager"
                       width={360}
                       height={360}
+                      sizes="(max-width:800px) 320px, 470px"
                       alt=""
-                      unoptimized
                     />
                     <span>
                       0{(i + 1) / 2}　 /　 {cast[idx]}

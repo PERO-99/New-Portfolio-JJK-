@@ -918,12 +918,11 @@ body:has(.intro[open]) .crow-stage {
 
 .messenger {
   position: absolute;
-  top: 16vh;
-  left: 86vw;
+  top: 0;
+  left: 0;
   width: clamp(90px, 9.5vw, 155px);
   pointer-events: none;
-  will-change: transform, left, top;
-  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
 }
 
 .call {
@@ -2108,20 +2107,31 @@ strong {
   }
 
   .messenger {
-    width: 48px;
+    width: 54px;
   }
 
   .call {
-    left: auto;
-    right: 0;
-    transform: translate(0, -90%);
-    padding: 4px 7px;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -92%);
+    max-width: 155px;
+    white-space: normal;
+    text-align: center;
+    padding: 4px 8px;
     font-size: 9px;
   }
 
   .call:after {
-    left: auto;
-    right: 16px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  #skills,
+  #work,
+  #records {
+    background-image: none;
+    background-color: #050508;
   }
 
   .skillText {
@@ -2129,21 +2139,53 @@ strong {
   }
 
   .passage {
-    height: 320svh;
+    height: 300svh;
   }
 
   .lens {
-    perspective: 480px;
+    perspective: 520px;
   }
 
   .bay > div:not(.marker),
   .roof {
     box-shadow: none !important;
+    backface-visibility: hidden;
+  }
+
+  .bay:nth-child(-n + 2) > div:not(.marker):not(.roof):not(.floor),
+  .bay:nth-child(n + 3):nth-child(-n + 6) > div:not(.marker):not(.roof):not(.floor),
+  .bay:nth-child(n + 7):nth-child(-n + 8) > div:not(.marker):not(.roof):not(.floor),
+  .bay:nth-child(9) > div:not(.marker):not(.roof):not(.floor) {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      linear-gradient(180deg, rgba(16, 22, 48, 0.78), rgba(5, 5, 8, 0.94));
+  }
+
+  .bay:nth-child(n + 3):nth-child(-n + 6) > div:not(.marker):not(.roof):not(.floor) {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      linear-gradient(180deg, rgba(54, 24, 112, 0.65), rgba(5, 5, 8, 0.94));
+  }
+
+  .bay:nth-child(n + 7) > div:not(.marker):not(.roof):not(.floor) {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      repeating-linear-gradient(0deg, rgba(5, 5, 8, 0.72) 0 4px, transparent 4px 104px),
+      linear-gradient(180deg, rgba(108, 16, 36, 0.68), rgba(5, 5, 8, 0.95));
+  }
+
+  .floor,
+  .bay:nth-child(n + 7) .floor {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(5, 5, 8, 0.5) 0 2px, transparent 2px 72px),
+      linear-gradient(180deg, rgba(14, 14, 24, 0.85), rgba(4, 4, 8, 0.96)) !important;
   }
 
   .bay i,
   .bay b {
-    box-shadow: 0 0 22px 6px rgba(57, 139, 255, 0.55);
+    box-shadow: 0 0 18px 4px rgba(57, 139, 255, 0.45);
   }
 
   .marker {

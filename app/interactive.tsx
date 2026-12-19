@@ -214,29 +214,29 @@ export function Engine() {
             end: "bottom 25%",
             scrub: 0.45,
           },
-          defaults: { ease: "sine.inOut" },
+          defaults: { ease: "sine.inOut", force3D: true },
         });
         crow
           .fromTo(
             ".messenger",
-            { left: "105vw", top: "24vh", rotate: -10 },
-            { left: "20vw", top: "34vh", rotate: -8, duration: 1.4 },
+            { x: "105vw", y: "24vh", xPercent: -50, yPercent: -50, rotate: -10 },
+            { x: "20vw", y: "34vh", rotate: -8, duration: 1.4 },
             0,
           )
           .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
-          .to(".messenger", { left: "58vw", top: "36vh", rotate: 6, duration: 1.4 })
-          .to(".messenger", { left: "40vw", top: "54vh", rotate: -10, duration: 1.4 })
-          .to(".messenger", { left: "16vw", top: "28vh", rotate: 10, duration: 1.2 })
+          .to(".messenger", { x: "58vw", y: "36vh", rotate: 6, duration: 1.4 })
+          .to(".messenger", { x: "40vw", y: "54vh", rotate: -10, duration: 1.4 })
+          .to(".messenger", { x: "16vw", y: "28vh", rotate: 10, duration: 1.2 })
           .to(".raven", { scaleX: -1, duration: 0.15 }, "<+0.9")
-          .to(".messenger", { left: "78vw", top: "22vh", rotate: 8, duration: 2.2 })
+          .to(".messenger", { x: "78vw", y: "22vh", rotate: 8, duration: 2.2 })
           .to(".raven", { scaleX: 1, duration: 0.15 })
-          .to(".messenger", { left: "88vw", top: "22vh", rotate: -8, duration: 1.4 })
-          .to(".messenger", { left: "14vw", top: "70vh", rotate: -12, duration: 1.8 })
+          .to(".messenger", { x: "88vw", y: "22vh", rotate: -8, duration: 1.4 })
+          .to(".messenger", { x: "14vw", y: "70vh", rotate: -12, duration: 1.8 })
           .to(".raven", { scaleX: -1, duration: 0.15 })
-          .to(".messenger", { left: "76vw", top: "42vh", rotate: 9, duration: 1.6 })
+          .to(".messenger", { x: "76vw", y: "42vh", rotate: 9, duration: 1.6 })
           .to(".raven", { scaleX: 1, duration: 0.15 })
-          .to(".messenger", { left: "24vw", top: "28vh", rotate: -7, duration: 1.2 })
-          .to(".messenger", { left: "-15vw", top: "22vh", rotate: -12, duration: 1.0 });
+          .to(".messenger", { x: "24vw", y: "28vh", rotate: -7, duration: 1.2 })
+          .to(".messenger", { x: "-15vw", y: "22vh", rotate: -12, duration: 1.0 });
         gsap.from(".watcher", {
           xPercent: -45,
           opacity: 0,
@@ -363,23 +363,32 @@ export function Engine() {
     mm.add(
       "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
       () => {
-        gsap.fromTo(
-          ".messenger",
-          { left: "84vw", top: "24vh", rotate: -6 },
-          {
-            left: "84vw",
-            top: "72vh",
-            rotate: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#origin",
-              start: "top 85%",
-              endTrigger: "#allies",
-              end: "bottom 25%",
-              scrub: 0.3,
-            },
+        const mobCrow = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#origin",
+            start: "top 85%",
+            endTrigger: "#allies",
+            end: "bottom 25%",
+            scrub: 0.3,
           },
-        );
+          defaults: { ease: "sine.inOut", force3D: true },
+        });
+        mobCrow
+          .fromTo(
+            ".messenger",
+            { x: "84vw", y: "22vh", xPercent: -50, yPercent: -50, rotate: -10 },
+            { x: "22vw", y: "30vh", rotate: -6, duration: 1.5 },
+            0,
+          )
+          .to(".raven", { scaleX: 1, duration: 0.05 }, 0)
+          .to(".raven", { scaleX: -1, duration: 0.12 })
+          .to(".messenger", { x: "80vw", y: "24vh", rotate: 8, duration: 1.8 })
+          .to(".raven", { scaleX: 1, duration: 0.12 })
+          .to(".messenger", { x: "22vw", y: "36vh", rotate: -8, duration: 1.8 })
+          .to(".raven", { scaleX: -1, duration: 0.12 })
+          .to(".messenger", { x: "80vw", y: "26vh", rotate: 8, duration: 1.8 })
+          .to(".raven", { scaleX: 1, duration: 0.12 })
+          .to(".messenger", { x: "20vw", y: "24vh", rotate: -8, duration: 1.5 });
         const cards = gsap.utils.toArray<HTMLElement>(".dcard");
         const revealVisible = () => {
           const cutoff = window.innerHeight * 0.98;

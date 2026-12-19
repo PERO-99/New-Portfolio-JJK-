@@ -71,7 +71,8 @@ export default function Home() {
               alt="Mei Mei decorative illustration"
               width={750}
               height={1094}
-              unoptimized
+              loading="eager"
+              sizes="(max-width:800px) 180px, 420px"
             />
             <p>
               I’m Manjeet Kumar, a Computer Science Engineering student
@@ -144,6 +145,7 @@ export default function Home() {
                         <Image
                           width={1280}
                           height={720}
+                          loading="eager"
                           sizes={
                             i < 2
                               ? "(max-width:900px) 92vw, 44vw"
@@ -238,7 +240,8 @@ export default function Home() {
                 alt=""
                 width={410}
                 height={800}
-                unoptimized
+                loading="eager"
+                sizes="(max-width:800px) 180px, 360px"
               />
             ))}
           </div>
