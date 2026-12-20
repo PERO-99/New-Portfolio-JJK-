@@ -261,38 +261,32 @@ export function Engine() {
         .toArray<HTMLElement>(".corridor-char")
         .map((el) => ({
           el,
-          z: Number(el.dataset.z || 0),
-          side: Number(el.dataset.side || 0),
-          boss: el.classList.contains("corridor-char--boss"),
+          start: Number(el.dataset.start || 0),
+          end: Number(el.dataset.end || 0),
           aura: el.querySelector<HTMLElement>(".corridor-aura"),
         }));
       const updateCast = (progress: number) => {
-        const camZ = progress * 6420;
         const isMob = window.innerWidth <= 800;
-        const focal = isMob ? 460 : 620;
-        const laneX = isMob ? 120 : 320;
         for (let i = 0; i < castNodes.length; i++) {
           const c = castNodes[i];
-          const dist = c.z - camZ;
-          // Strict non-overlapping window: corridor starts empty at p=0 and shows 1 character per beat
-          if (dist < 140 || dist > 980) {
+          if (progress <= c.start || progress >= c.end) {
             c.el.style.visibility = "hidden";
             continue;
           }
-          const persp = Math.max(0.42, Math.min(1.08, focal / dist));
-          const fadeIn = 1 - smooth(700, 980, dist);
-          const fadeOut = smooth(140, 340, dist);
+          const t = (progress - c.start) / (c.end - c.start);
+          const fadeIn = smooth(0, 0.16, t);
+          const fadeOut = 1 - smooth(0.82, 1, t);
           const alpha = fadeIn * fadeOut;
-          const lunge = 1 - smooth(240, 680, dist);
-          const scale = persp * (0.94 + lunge * (c.boss ? 0.14 : 0.08));
-          const tx = c.side * laneX * (0.72 + persp * 0.28);
-          const ty = c.boss ? 12 : 20;
+          // Slow, readable forward approach across the hold plateau (0.16..0.82)
+          const baseScale = isMob ? 0.86 : 0.96;
+          const scale = baseScale * (0.64 + smooth(0, 0.25, t) * 0.28 + t * 0.18);
+          const ty = 12 - smooth(0.7, 1, t) * 14;
           c.el.style.visibility = alpha > 0.02 ? "visible" : "hidden";
           c.el.style.opacity = alpha.toFixed(3);
-          c.el.style.zIndex = String(Math.round(3000 - dist));
-          c.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, ${ty}px, 0) scale(${scale.toFixed(3)})`;
+          c.el.style.zIndex = String(3000 + i);
+          c.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
           if (c.aura) {
-            c.aura.style.opacity = (0.38 + lunge * 0.52).toFixed(2);
+            c.aura.style.opacity = (0.42 + Math.sin(t * Math.PI) * 0.48).toFixed(2);
           }
         }
       };

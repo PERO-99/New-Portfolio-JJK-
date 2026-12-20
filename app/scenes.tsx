@@ -4,12 +4,10 @@ import { profile, projects } from "./data";
 const cast = ["geto", "toji", "mahito", "sukuna"];
 
 const corridorCast = [
-  { id: "geto", z: 1180, side: 0, color: "#8054f4", bossIdx: 0 },
-  { id: "mei", z: 1920, side: 0.72, color: "#c084fc", bossIdx: -1 },
-  { id: "toji", z: 2660, side: 0, color: "#4f9c92", bossIdx: 1 },
-  { id: "nobara", z: 3400, side: -0.72, color: "#e13b5a", bossIdx: -1 },
-  { id: "mahito", z: 4140, side: 0, color: "#8054f4", bossIdx: 2 },
-  { id: "sukuna", z: 4880, side: 0, color: "#d71935", bossIdx: 3 },
+  { id: "geto", pStart: 0.04, pEnd: 0.22, color: "#8054f4", bossIdx: 0 },
+  { id: "toji", pStart: 0.23, pEnd: 0.41, color: "#4f9c92", bossIdx: 1 },
+  { id: "mahito", pStart: 0.42, pEnd: 0.6, color: "#8054f4", bossIdx: 2 },
+  { id: "sukuna", pStart: 0.61, pEnd: 0.79, color: "#d71935", bossIdx: 3 },
 ] as const;
 
 export function Petals() {
@@ -180,13 +178,9 @@ export function Passage() {
             return (
               <div
                 key={actor.id}
-                className={
-                  actor.bossIdx >= 0
-                    ? "corridor-char corridor-char--boss"
-                    : "corridor-char corridor-char--flank"
-                }
-                data-z={actor.z}
-                data-side={actor.side}
+                className="corridor-char corridor-char--boss"
+                data-start={actor.pStart}
+                data-end={actor.pEnd}
                 style={{ "--aura": actor.color } as React.CSSProperties}
               >
                 <div className="corridor-aura" />
