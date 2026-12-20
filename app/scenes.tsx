@@ -97,7 +97,7 @@ export function Opening() {
           "AI ENGINEERING　✦　FULL-STACK　✦　HACKATHONS　✦　",
           "THE SIX EYES　✦　無下限　✦　LIMITLESS　✦　",
         ].map((s) => (
-          <div key={s} className="band" data-depth="24" aria-hidden>
+          <div key={s} className="band" aria-hidden>
             {s.repeat(12)}
           </div>
         ))}

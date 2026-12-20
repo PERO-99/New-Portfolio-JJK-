@@ -63,7 +63,10 @@ export function Engine() {
     intro = useRef<HTMLDialogElement>(null),
     flightRef = useRef<gsap.core.Tween | null>(null),
     flightDirRef = useRef<1 | -1>(-1),
+    pendingFlightRef = useRef(false),
+    zoneRef = useRef("home"),
     velRef = useRef(0),
+    lastScrollAtRef = useRef(0),
     [zone, setZone] = useState("home"),
     [skillIdx, setSkillIdx] = useState(0);
   useEffect(() => {
@@ -258,28 +261,29 @@ export function Engine() {
           .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.34 }, i * 2.18)
           .to(el, { opacity: 0, duration: 0.38 }, i * 2.18 + 1.55);
       });
+      const mob = window.innerWidth <= 800;
       gsap.from(".watcher", {
-        xPercent: -18,
-        opacity: 0,
-        duration: 0.85,
+        xPercent: mob ? -12 : -18,
+        opacity: mob ? 1 : 0,
+        duration: mob ? 0.65 : 0.85,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: "#origin",
-          start: "top 86%",
+          start: "top 90%",
           once: true,
         },
       });
       gsap.from(".squad img", {
-        yPercent: 24,
-        opacity: 0,
+        yPercent: mob ? 16 : 24,
+        opacity: mob ? 1 : 0,
         stagger: 0.1,
-        duration: 0.75,
+        duration: mob ? 0.6 : 0.75,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: "#allies",
-          start: "top 86%",
+          start: "top 90%",
           once: true,
         },
       });
@@ -324,30 +328,30 @@ export function Engine() {
           const chars = splitWordsAndChars(heading);
           if (!chars.length) return;
           gsap.from(chars, {
-            yPercent: 100,
-            rotation: 8,
-            opacity: 0,
-            stagger: 0.018,
-            duration: 0.8,
+            yPercent: mob ? 65 : 100,
+            rotation: mob ? 5 : 8,
+            opacity: mob ? 0.35 : 0,
+            stagger: 0.016,
+            duration: mob ? 0.6 : 0.8,
             ease: "power4.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: heading,
-              start: "top 92%",
+              start: "top 95%",
               once: true,
             },
           });
         });
       gsap.from(".selector button", {
-        y: 28,
-        opacity: 0,
+        y: mob ? 18 : 28,
+        opacity: mob ? 1 : 0,
         stagger: 0.06,
         duration: 0.55,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: ".selector",
-          start: "top 90%",
+          start: "top 92%",
           once: true,
         },
       });
@@ -357,14 +361,14 @@ export function Engine() {
         )
         .forEach((el) =>
           gsap.from(el, {
-            y: 26,
-            opacity: 0,
-            duration: 0.65,
+            y: mob ? 18 : 26,
+            opacity: mob ? 1 : 0,
+            duration: mob ? 0.5 : 0.65,
             ease: "power3.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
-              start: "top 95%",
+              start: "top 96%",
               once: true,
             },
           }),
@@ -403,6 +407,21 @@ export function Engine() {
         );
       gsap.utils.toArray<HTMLElement>(".dcard").forEach((card, i) => {
         const frame = card.querySelector<HTMLElement>(".dcard-frame");
+        if (mob) {
+          gsap.from(card, {
+            y: 26,
+            scale: 0.985,
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 98%",
+              once: true,
+            },
+          });
+          return;
+        }
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
@@ -416,7 +435,7 @@ export function Engine() {
             y: 36,
             opacity: 0,
             duration: 0.65,
-            delay: window.innerWidth > 800 ? (i % 3) * 0.06 : 0,
+            delay: (i % 3) * 0.06,
             ease: "power3.out",
             clearProps: "transform,opacity",
           },
@@ -462,14 +481,13 @@ export function Engine() {
       "(max-width: 800px) and (prefers-reduced-motion:no-preference)",
       () => {
         gsap.from(".work-pin", {
-          y: 26,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
+          y: 22,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: ".work-pin",
-            start: "top 94%",
+            start: "top 95%",
             once: true,
           },
         });
@@ -561,11 +579,13 @@ export function Engine() {
       velRef.current = velRef.current * 0.7 + v * 0.3;
       lastY = window.scrollY;
       lastT = now;
+      lastScrollAtRef.current = now;
     };
     window.addEventListener("scroll", onScrollVel, { passive: true });
     return () => window.removeEventListener("scroll", onScrollVel);
   }, []);
   useEffect(() => {
+    zoneRef.current = zone;
     const activeZones = new Set([
       "origin",
       "skills",
@@ -582,29 +602,41 @@ export function Engine() {
       el.style.opacity = "0";
       return;
     }
-    if (!activeZones.has(zone)) return;
+    if (!activeZones.has(zone)) {
+      pendingFlightRef.current = false;
+      flightRef.current?.kill();
+      flightRef.current = null;
+      gsap.to(el, { opacity: 0, duration: 0.18, overwrite: true });
+      return;
+    }
 
     let cancelled = false;
-    let settleId = 0;
+    let timerId = 0;
+
     const launch = () => {
-      if (cancelled) return;
-      if (flightRef.current?.isActive()) return;
+      if (cancelled || !activeZones.has(zoneRef.current)) return;
+      if (flightRef.current?.isActive()) {
+        pendingFlightRef.current = true;
+        return;
+      }
+      pendingFlightRef.current = false;
       const dir = flightDirRef.current;
       flightDirRef.current = dir === -1 ? 1 : -1;
       const w = window.innerWidth;
       const h = window.innerHeight;
       const mob = w <= 800;
-      const margin = mob ? 140 : 210;
+      const margin = mob ? 120 : 210;
       const startX = dir === 1 ? -margin : w + margin;
       const endX = dir === 1 ? w + margin : -margin;
-      const bandY = h * (dir === 1 ? 0.23 : 0.31);
-      const amp = mob ? 28 : 48;
+      const bandY = h * (dir === 1 ? 0.22 : 0.31);
+      const amp = mob ? 24 : 48;
       const state = { p: 0 };
 
       raven.style.transform = `scaleX(${dir === 1 ? -1 : 1})`;
+      gsap.killTweensOf(el);
       flightRef.current = gsap.to(state, {
         p: 1,
-        duration: mob ? 4.8 : 6.0,
+        duration: mob ? 4.4 : 6.0,
         ease: "none",
         onUpdate: () => {
           const p = state.p;
@@ -612,7 +644,7 @@ export function Engine() {
           const y = bandY + Math.sin(p * Math.PI * 2.2) * amp;
           const rot = dir * Math.cos(p * Math.PI * 2.2) * 8;
           const alpha =
-            p < 0.07 ? p / 0.07 : p > 0.92 ? Math.max(0, (1 - p) / 0.08) : 1;
+            p < 0.08 ? p / 0.08 : p > 0.91 ? Math.max(0, (1 - p) / 0.09) : 1;
           const callAlpha =
             p < 0.16
               ? Math.max(0, (p - 0.05) / 0.11)
@@ -620,27 +652,36 @@ export function Engine() {
                 ? Math.max(0, (0.91 - p) / 0.09)
                 : 1;
           el.style.opacity = String(alpha);
-          el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg)`;
           bubble.style.opacity = String(callAlpha);
         },
         onComplete: () => {
           el.style.opacity = "0";
+          flightRef.current = null;
+          if (pendingFlightRef.current && activeZones.has(zoneRef.current)) {
+            pendingFlightRef.current = false;
+            timerId = window.setTimeout(launch, 120);
+          }
         },
       });
     };
 
-    const waitId = window.setTimeout(() => {
-      if (velRef.current <= 1200) {
+    const scheduleTry = (attempt = 0) => {
+      if (cancelled) return;
+      const recentScroll = performance.now() - lastScrollAtRef.current < 130;
+      if (!recentScroll || velRef.current <= 1200 || attempt >= 3) {
+        velRef.current = 0;
         launch();
       } else {
-        settleId = window.setTimeout(launch, 340);
+        timerId = window.setTimeout(() => scheduleTry(attempt + 1), 160);
       }
-    }, 180);
+    };
+
+    timerId = window.setTimeout(() => scheduleTry(0), 160);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(waitId);
-      window.clearTimeout(settleId);
+      window.clearTimeout(timerId);
     };
   }, [zone]);
   useEffect(() => () => { flightRef.current?.kill(); }, []);
