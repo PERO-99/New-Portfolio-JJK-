@@ -11,8 +11,9 @@ import { chapters, resumePath, skills } from "./data";
 const skillArt = ["gojo", "sukuna", "toji", "mahito"] as const;
 
 export function Skills() {
-  const [i, set] = useState(0);
-  const [, title, stack, , color] = skills[i];
+  const [i, set] = useState<number | null>(null);
+  const shown = i ?? 0;
+  const [, title, stack, , color] = skills[shown];
   function select(n: number) {
     set(n);
     window.dispatchEvent(new CustomEvent("skill-change", { detail: n }));
@@ -32,7 +33,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      data-skill={skills[i][0].toLowerCase().replace(/\s+/g, "-")}
+      data-skill={skills[shown][0].toLowerCase().replace(/\s+/g, "-")}
       style={{ "--tone": color } as React.CSSProperties}
     >
       <small>04　 /　 術式</small>
@@ -78,10 +79,7 @@ export function Engine() {
     intro = useRef<HTMLDialogElement>(null),
     flightRef = useRef<gsap.core.Tween | null>(null),
     flightDirRef = useRef<1 | -1>(-1),
-    pendingFlightRef = useRef(false),
     zoneRef = useRef("home"),
-    velRef = useRef(0),
-    lastScrollAtRef = useRef(0),
     [zone, setZone] = useState("home"),
     [skillIdx, setSkillIdx] = useState(0);
   useEffect(() => {
@@ -271,29 +269,30 @@ export function Engine() {
       const updateCast = (progress: number) => {
         const camZ = progress * 6420;
         const isMob = window.innerWidth <= 800;
-        const focal = isMob ? 500 : 680;
-        const laneX = isMob ? 132 : 340;
+        const focal = isMob ? 460 : 620;
+        const laneX = isMob ? 120 : 320;
         for (let i = 0; i < castNodes.length; i++) {
           const c = castNodes[i];
           const dist = c.z - camZ;
-          if (dist < 60 || dist > 2350) {
+          // Strict non-overlapping window: corridor starts empty at p=0 and shows 1 character per beat
+          if (dist < 140 || dist > 980) {
             c.el.style.visibility = "hidden";
             continue;
           }
-          const persp = Math.max(0.2, Math.min(1.42, focal / dist));
-          const fadeIn = 1 - smooth(1500, 2350, dist);
-          const fadeOut = smooth(85, 290, dist);
+          const persp = Math.max(0.42, Math.min(1.08, focal / dist));
+          const fadeIn = 1 - smooth(700, 980, dist);
+          const fadeOut = smooth(140, 340, dist);
           const alpha = fadeIn * fadeOut;
-          const lunge = 1 - smooth(220, 780, dist);
-          const scale = persp * (1 + lunge * (c.boss ? 0.16 : 0.08));
-          const tx = c.side * laneX * persp * (1 + lunge * 0.22);
-          const ty = (c.boss ? 18 : 26) * persp - lunge * (c.boss ? 16 : 8);
-          c.el.style.visibility = alpha > 0.015 ? "visible" : "hidden";
+          const lunge = 1 - smooth(240, 680, dist);
+          const scale = persp * (0.94 + lunge * (c.boss ? 0.14 : 0.08));
+          const tx = c.side * laneX * (0.72 + persp * 0.28);
+          const ty = c.boss ? 12 : 20;
+          c.el.style.visibility = alpha > 0.02 ? "visible" : "hidden";
           c.el.style.opacity = alpha.toFixed(3);
           c.el.style.zIndex = String(Math.round(3000 - dist));
-          c.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          c.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, ${ty}px, 0) scale(${scale.toFixed(3)})`;
           if (c.aura) {
-            c.aura.style.opacity = (0.36 + lunge * 0.56).toFixed(2);
+            c.aura.style.opacity = (0.38 + lunge * 0.52).toFixed(2);
           }
         }
       };
@@ -647,22 +646,10 @@ export function Engine() {
     };
   }, []);
   useEffect(() => {
-    let lastY = window.scrollY;
-    let lastT = performance.now();
-    const onScrollVel = () => {
-      const now = performance.now();
-      const dt = Math.max(16, now - lastT);
-      const v = (Math.abs(window.scrollY - lastY) / dt) * 1000;
-      velRef.current = velRef.current * 0.7 + v * 0.3;
-      lastY = window.scrollY;
-      lastT = now;
-      lastScrollAtRef.current = now;
-    };
-    window.addEventListener("scroll", onScrollVel, { passive: true });
-    return () => window.removeEventListener("scroll", onScrollVel);
-  }, []);
-  useEffect(() => {
     zoneRef.current = zone;
+    window.dispatchEvent(new Event("crow-zone"));
+  }, [zone]);
+  useEffect(() => {
     const activeZones = new Set([
       "origin",
       "skills",
@@ -679,54 +666,52 @@ export function Engine() {
       el.style.opacity = "0";
       return;
     }
-    if (!activeZones.has(zone)) {
-      pendingFlightRef.current = false;
-      flightRef.current?.kill();
-      flightRef.current = null;
-      gsap.to(el, { opacity: 0, duration: 0.18, overwrite: true });
-      return;
-    }
 
-    let cancelled = false;
+    let disposed = false;
     let timerId = 0;
+    const lanes = [0.19, 0.27, 0.34];
+    let hop = 0;
 
-    const launch = () => {
-      if (cancelled || !activeZones.has(zoneRef.current)) return;
-      if (flightRef.current?.isActive()) {
-        pendingFlightRef.current = true;
+    // Single persistent free-roam loop: flies freely across active sections without scrolling
+    const flyFree = () => {
+      if (disposed || !activeZones.has(zoneRef.current)) return;
+      if (flightRef.current?.isActive()) return;
+      if (document.hidden) {
+        timerId = window.setTimeout(flyFree, 1200);
         return;
       }
-      pendingFlightRef.current = false;
+
       const dir = flightDirRef.current;
       flightDirRef.current = dir === -1 ? 1 : -1;
       const w = window.innerWidth;
       const h = window.innerHeight;
       const mob = w <= 800;
-      const margin = mob ? 120 : 210;
+      const margin = mob ? 115 : 195;
       const startX = dir === 1 ? -margin : w + margin;
       const endX = dir === 1 ? w + margin : -margin;
-      const bandY = h * (dir === 1 ? 0.22 : 0.31);
-      const amp = mob ? 24 : 48;
+      const bandY = h * lanes[hop % lanes.length];
+      hop += 1;
+      const amp = mob ? 24 + (hop % 3) * 6 : 38 + (hop % 3) * 10;
       const state = { p: 0 };
 
       raven.style.transform = `scaleX(${dir === 1 ? -1 : 1})`;
       gsap.killTweensOf(el);
       flightRef.current = gsap.to(state, {
         p: 1,
-        duration: mob ? 4.4 : 6.0,
+        duration: mob ? 5.2 : 6.6,
         ease: "none",
         onUpdate: () => {
           const p = state.p;
           const x = startX + (endX - startX) * p;
-          const y = bandY + Math.sin(p * Math.PI * 2.2) * amp;
-          const rot = dir * Math.cos(p * Math.PI * 2.2) * 8;
+          const y = bandY + Math.sin(p * Math.PI * 2.4) * amp;
+          const rot = dir * Math.cos(p * Math.PI * 2.4) * 7.5;
           const alpha =
-            p < 0.08 ? p / 0.08 : p > 0.91 ? Math.max(0, (1 - p) / 0.09) : 1;
+            p < 0.07 ? p / 0.07 : p > 0.92 ? Math.max(0, (1 - p) / 0.08) : 1;
           const callAlpha =
-            p < 0.16
-              ? Math.max(0, (p - 0.05) / 0.11)
-              : p > 0.82
-                ? Math.max(0, (0.91 - p) / 0.09)
+            p < 0.14
+              ? Math.max(0, (p - 0.04) / 0.1)
+              : p > 0.84
+                ? Math.max(0, (0.92 - p) / 0.08)
                 : 1;
           el.style.opacity = String(alpha);
           el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg)`;
@@ -735,33 +720,36 @@ export function Engine() {
         onComplete: () => {
           el.style.opacity = "0";
           flightRef.current = null;
-          if (pendingFlightRef.current && activeZones.has(zoneRef.current)) {
-            pendingFlightRef.current = false;
-            timerId = window.setTimeout(launch, 120);
+          if (!disposed && activeZones.has(zoneRef.current)) {
+            timerId = window.setTimeout(flyFree, 1400 + (hop % 3) * 450);
           }
         },
       });
     };
 
-    const scheduleTry = (attempt = 0) => {
-      if (cancelled) return;
-      const recentScroll = performance.now() - lastScrollAtRef.current < 130;
-      if (!recentScroll || velRef.current <= 1200 || attempt >= 3) {
-        velRef.current = 0;
-        launch();
-      } else {
-        timerId = window.setTimeout(() => scheduleTry(attempt + 1), 160);
+    const onZone = () => {
+      window.clearTimeout(timerId);
+      if (!activeZones.has(zoneRef.current)) {
+        flightRef.current?.kill();
+        flightRef.current = null;
+        gsap.to(el, { opacity: 0, duration: 0.2, overwrite: true });
+        return;
+      }
+      if (!flightRef.current?.isActive()) {
+        timerId = window.setTimeout(flyFree, 380);
       }
     };
 
-    timerId = window.setTimeout(() => scheduleTry(0), 160);
-
+    window.addEventListener("crow-zone", onZone);
+    onZone();
     return () => {
-      cancelled = true;
+      disposed = true;
       window.clearTimeout(timerId);
+      window.removeEventListener("crow-zone", onZone);
+      flightRef.current?.kill();
+      flightRef.current = null;
     };
-  }, [zone]);
-  useEffect(() => () => { flightRef.current?.kill(); }, []);
+  }, []);
   const crowMessage =
     zone === "skills"
       ? [

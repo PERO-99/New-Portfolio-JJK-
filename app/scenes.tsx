@@ -4,15 +4,12 @@ import { profile, projects } from "./data";
 const cast = ["geto", "toji", "mahito", "sukuna"];
 
 const corridorCast = [
-  { id: "gojo", z: 520, side: -1, color: "#398bff", bossIdx: -1 },
-  { id: "geto", z: 1100, side: 0, color: "#8054f4", bossIdx: 0 },
-  { id: "mei", z: 1680, side: 1, color: "#c084fc", bossIdx: -1 },
-  { id: "toji", z: 2260, side: 0, color: "#4f9c92", bossIdx: 1 },
-  { id: "nobara", z: 2840, side: -1, color: "#e13b5a", bossIdx: -1 },
-  { id: "mahito", z: 3420, side: 0, color: "#8054f4", bossIdx: 2 },
-  { id: "todo", z: 4000, side: 1, color: "#398bff", bossIdx: -1 },
-  { id: "sukuna", z: 4580, side: 0, color: "#d71935", bossIdx: 3 },
-  { id: "choso", z: 5080, side: -1, color: "#b52b49", bossIdx: -1 },
+  { id: "geto", z: 1180, side: 0, color: "#8054f4", bossIdx: 0 },
+  { id: "mei", z: 1920, side: 0.72, color: "#c084fc", bossIdx: -1 },
+  { id: "toji", z: 2660, side: 0, color: "#4f9c92", bossIdx: 1 },
+  { id: "nobara", z: 3400, side: -0.72, color: "#e13b5a", bossIdx: -1 },
+  { id: "mahito", z: 4140, side: 0, color: "#8054f4", bossIdx: 2 },
+  { id: "sukuna", z: 4880, side: 0, color: "#d71935", bossIdx: 3 },
 ] as const;
 
 export function Petals() {
