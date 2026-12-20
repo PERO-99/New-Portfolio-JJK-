@@ -3,6 +3,18 @@ import { profile, projects } from "./data";
 
 const cast = ["geto", "toji", "mahito", "sukuna"];
 
+const corridorCast = [
+  { id: "gojo", z: 520, side: -1, color: "#398bff", bossIdx: -1 },
+  { id: "geto", z: 1100, side: 0, color: "#8054f4", bossIdx: 0 },
+  { id: "mei", z: 1680, side: 1, color: "#c084fc", bossIdx: -1 },
+  { id: "toji", z: 2260, side: 0, color: "#4f9c92", bossIdx: 1 },
+  { id: "nobara", z: 2840, side: -1, color: "#e13b5a", bossIdx: -1 },
+  { id: "mahito", z: 3420, side: 0, color: "#8054f4", bossIdx: 2 },
+  { id: "todo", z: 4000, side: 1, color: "#398bff", bossIdx: -1 },
+  { id: "sukuna", z: 4580, side: 0, color: "#d71935", bossIdx: 3 },
+  { id: "choso", z: 5080, side: -1, color: "#b52b49", bossIdx: -1 },
+] as const;
+
 export function Petals() {
   return (
     <div className="petals" aria-hidden>
@@ -102,16 +114,20 @@ export function Opening() {
           </div>
         ))}
         <div className="hero-depth" data-depth="-18">
-          <div className="hero-breathe">
-            <Image
-              className="hero"
-              width={500}
-              height={500}
-              priority
-              unoptimized
-              src="/gojo.webp"
-              alt=""
-            />
+          <div className="hero-curtain">
+            <div className="hero-curtain-in">
+              <div className="hero-breathe">
+                <Image
+                  className="hero"
+                  width={500}
+                  height={500}
+                  priority
+                  unoptimized
+                  src="/gojo.webp"
+                  alt=""
+                />
+              </div>
+            </div>
           </div>
         </div>
         <span className="void-streaks" aria-hidden="true" />
@@ -133,39 +149,19 @@ export function Passage() {
     <div className="passage" aria-hidden="true">
       <div className="lens">
         <div className="rail">
-          {Array.from({ length: 9 }, (_, i) => {
-            const idx = (i - 1) / 2;
-            const proj = featured[idx];
-            return (
-              <div
-                className="bay"
-                key={i}
-                style={{ transform: "translateZ(" + -i * 840 + "px)" }}
-              >
-                {["west", "east", "roof", "floor"].map((s) => (
-                  <div className={s} key={s} />
-                ))}
-                <i />
-                <b />
-                {[1, 3, 5, 7].includes(i) && proj && (
-                  <div className="marker">
-                    <Image
-                      src={"/" + cast[idx] + ".webp"}
-                      loading="eager"
-                      width={360}
-                      height={360}
-                      sizes="(max-width:800px) 320px, 470px"
-                      alt=""
-                    />
-                    <span>
-                      0{(i + 1) / 2}　 /　 {cast[idx]}
-                    </span>
-                    <strong>{proj.shortTitle}</strong>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {Array.from({ length: 9 }, (_, i) => (
+            <div
+              className="bay"
+              key={i}
+              style={{ transform: "translateZ(" + -i * 840 + "px)" }}
+            >
+              {["west", "east", "roof", "floor"].map((s) => (
+                <div className={s} key={s} />
+              ))}
+              <i />
+              <b />
+            </div>
+          ))}
           <div className="door">
             <div className="door-portal" />
             <div className="door-lintel" />
@@ -180,6 +176,42 @@ export function Passage() {
               </span>
             </div>
           </div>
+        </div>
+        <div className="corridor-cast" aria-hidden="true">
+          {corridorCast.map((actor) => {
+            const proj = actor.bossIdx >= 0 ? featured[actor.bossIdx] : null;
+            return (
+              <div
+                key={actor.id}
+                className={
+                  actor.bossIdx >= 0
+                    ? "corridor-char corridor-char--boss"
+                    : "corridor-char corridor-char--flank"
+                }
+                data-z={actor.z}
+                data-side={actor.side}
+                style={{ "--aura": actor.color } as React.CSSProperties}
+              >
+                <div className="corridor-aura" />
+                <Image
+                  src={"/" + actor.id + ".webp"}
+                  loading="eager"
+                  width={380}
+                  height={440}
+                  sizes="(max-width:800px) 240px, 380px"
+                  alt=""
+                />
+                {proj && (
+                  <div className="corridor-plate">
+                    <span>
+                      0{actor.bossIdx + 1}　 /　 {cast[actor.bossIdx]}
+                    </span>
+                    <strong>{proj.shortTitle}</strong>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
         <div className="caption">領域展開　/　Selected projects</div>
       </div>

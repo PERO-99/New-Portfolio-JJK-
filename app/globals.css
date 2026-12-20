@@ -515,12 +515,18 @@ h1 span + span {
 }
 
 .hero-depth,
+.hero-curtain,
+.hero-curtain-in,
 .hero-breathe {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
   will-change: transform;
+}
+
+.hero-curtain {
+  overflow: hidden;
 }
 
 .hero-breathe {
@@ -827,11 +833,14 @@ h1 span + span {
 }
 
 .selector button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 100%;
   display: grid;
   grid-template-columns: 9% 1fr 32% 7%;
   align-items: center;
-  padding: 1.5vh var(--edge);
+  padding: 2vh var(--edge);
   line-height: 1.3;
   border-top: 1px solid rgba(162, 169, 186, 0.22);
   text-align: left;
@@ -840,12 +849,113 @@ h1 span + span {
   color: var(--white);
   transition:
     padding 0.28s,
-    background 0.28s,
     border-color 0.28s,
     color 0.2s;
 }
 
-.selector button span,
+.selector-num,
+.selector-title,
+.selector button em,
+.selector button b {
+  position: relative;
+  z-index: 2;
+}
+
+.selector-title {
+  font: inherit;
+}
+
+.selector-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.selector-art {
+  position: absolute;
+  top: -16%;
+  bottom: -16%;
+  right: 8%;
+  width: clamp(140px, 16vw, 240px);
+  z-index: 1;
+  pointer-events: none;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.68s cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: clip-path;
+}
+
+.selector-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translate3d(0, 28%, 0);
+  transition: transform 0.78s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.selector button[aria-pressed="true"] .selector-bg,
+.selector button:hover .selector-bg,
+.selector button:focus-visible .selector-bg,
+.selector button.is-on .selector-bg {
+  transform: scaleY(1);
+}
+
+.selector button[aria-pressed="true"] .selector-art,
+.selector button:hover .selector-art,
+.selector button:focus-visible .selector-art,
+.selector button.is-on .selector-art {
+  clip-path: inset(0 0 0 0);
+}
+
+.selector button[aria-pressed="true"] .selector-art img,
+.selector button:hover .selector-art img,
+.selector button:focus-visible .selector-art img,
+.selector button.is-on .selector-art img {
+  transform: translate3d(0, 0, 0);
+}
+
+.selector button[data-name="six-eyes"] .selector-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 107, 255, 0.9),
+    rgba(128, 223, 255, 0.34) 72%,
+    rgba(8, 14, 32, 0.86)
+  );
+}
+
+.selector button[data-name="red"] .selector-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(181, 43, 73, 0.94),
+    rgba(215, 25, 53, 0.36) 72%,
+    rgba(114, 11, 32, 0.5)
+  );
+}
+
+.selector button[data-name="blue"] .selector-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 107, 255, 0.88),
+    rgba(57, 139, 255, 0.36) 72%,
+    rgba(16, 19, 43, 0.88)
+  );
+}
+
+.selector button[data-name="infinity"] .selector-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(68, 21, 152, 0.92),
+    rgba(128, 84, 244, 0.42) 72%,
+    rgba(16, 12, 38, 0.88)
+  );
+}
+
+.selector button span.selector-num,
 .selector button em {
   font: 700 clamp(12px, 1.1vw, 18px) monospace;
   color: var(--muted);
@@ -862,70 +972,49 @@ h1 span + span {
 
 .selector button[aria-pressed="true"],
 .selector button:hover,
-.selector button:focus-visible {
+.selector button:focus-visible,
+.selector button.is-on {
   color: var(--white);
   padding-left: 8%;
 }
 
-.selector button[aria-pressed="true"] span,
+.selector button[aria-pressed="true"] .selector-num,
 .selector button[aria-pressed="true"] em,
-.selector button:hover span,
+.selector button:hover .selector-num,
 .selector button:hover em,
-.selector button:focus-visible span,
-.selector button:focus-visible em {
-  color: rgba(245, 247, 252, 0.86);
+.selector button:focus-visible .selector-num,
+.selector button:focus-visible em,
+.selector button.is-on .selector-num,
+.selector button.is-on em {
+  color: rgba(245, 247, 252, 0.88);
 }
 
 .selector button[data-name="six-eyes"][aria-pressed="true"],
 .selector button[data-name="six-eyes"]:hover,
-.selector button[data-name="six-eyes"]:focus-visible {
-  background: linear-gradient(
-    90deg,
-    rgba(23, 107, 255, 0.9),
-    rgba(128, 223, 255, 0.34) 72%,
-    rgba(8, 14, 32, 0.86)
-  );
+.selector button[data-name="six-eyes"]:focus-visible,
+.selector button[data-name="six-eyes"].is-on {
   border-color: var(--ice);
-  box-shadow: inset 0 0 28px rgba(128, 223, 255, 0.24);
 }
 
 .selector button[data-name="red"][aria-pressed="true"],
 .selector button[data-name="red"]:hover,
-.selector button[data-name="red"]:focus-visible {
-  background: linear-gradient(
-    90deg,
-    rgba(181, 43, 73, 0.94),
-    rgba(215, 25, 53, 0.36) 72%,
-    rgba(114, 11, 32, 0.5)
-  );
+.selector button[data-name="red"]:focus-visible,
+.selector button[data-name="red"].is-on {
   border-color: var(--sukuna);
-  box-shadow: inset 0 0 28px rgba(215, 25, 53, 0.28);
 }
 
 .selector button[data-name="blue"][aria-pressed="true"],
 .selector button[data-name="blue"]:hover,
-.selector button[data-name="blue"]:focus-visible {
-  background: linear-gradient(
-    90deg,
-    rgba(23, 107, 255, 0.88),
-    rgba(57, 139, 255, 0.36) 72%,
-    rgba(16, 19, 43, 0.88)
-  );
+.selector button[data-name="blue"]:focus-visible,
+.selector button[data-name="blue"].is-on {
   border-color: var(--electric);
-  box-shadow: inset 0 0 28px rgba(57, 139, 255, 0.28);
 }
 
 .selector button[data-name="infinity"][aria-pressed="true"],
 .selector button[data-name="infinity"]:hover,
-.selector button[data-name="infinity"]:focus-visible {
-  background: linear-gradient(
-    90deg,
-    rgba(68, 21, 152, 0.94),
-    rgba(128, 84, 244, 0.38) 72%,
-    rgba(16, 19, 43, 0.88)
-  );
+.selector button[data-name="infinity"]:focus-visible,
+.selector button[data-name="infinity"].is-on {
   border-color: var(--purple);
-  box-shadow: inset 0 0 28px rgba(128, 84, 244, 0.3);
 }
 
 .skillText {
@@ -1316,6 +1405,85 @@ body:has(.intro[open]) .crow-stage {
 .bay:nth-child(8) .marker span {
   background: #720b20;
   border: 1px solid rgba(215, 25, 53, 0.68);
+}
+
+.corridor-cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.corridor-char {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.corridor-aura {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--aura, #8054f4) 55%, transparent),
+    color-mix(in srgb, var(--aura, #8054f4) 16%, transparent) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.corridor-char img {
+  position: relative;
+  z-index: 1;
+  width: clamp(250px, 28vw, 390px);
+  height: clamp(290px, 34vw, 460px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.corridor-char--flank img {
+  width: clamp(200px, 22vw, 310px);
+  height: clamp(240px, 28vw, 380px);
+  opacity: 0.94;
+}
+
+.corridor-plate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -12px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.corridor-plate span {
+  font: 700 18px monospace;
+  letter-spacing: 0.16em;
+  background: var(--aura, #441598);
+  padding: 6px 16px;
+}
+
+.corridor-plate strong {
+  font: 900 48px/1 Anton, sans-serif;
+  background: rgba(5, 5, 8, 0.92);
+  border: 1px solid rgba(245, 247, 252, 0.2);
+  padding: 10px 18px;
 }
 
 .door {
@@ -2323,6 +2491,37 @@ strong {
 
   .dcard-frame {
     box-shadow: none;
+  }
+
+  .corridor-aura {
+    width: 240px;
+    height: 240px;
+  }
+
+  .corridor-char img {
+    width: 240px;
+    height: 290px;
+  }
+
+  .corridor-char--flank img {
+    width: 190px;
+    height: 235px;
+  }
+
+  .corridor-plate span {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+
+  .corridor-plate strong {
+    font-size: 34px;
+    padding: 7px 14px;
+  }
+
+  .selector-art {
+    width: 118px;
+    right: 2%;
+    opacity: 0.72;
   }
 
   .door-heading span {

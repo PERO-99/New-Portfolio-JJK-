@@ -8,6 +8,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { chapters, resumePath, skills } from "./data";
+const skillArt = ["gojo", "sukuna", "toji", "mahito"] as const;
+
 export function Skills() {
   const [i, set] = useState(0);
   const [, title, stack, , color] = skills[i];
@@ -46,7 +48,20 @@ export function Skills() {
             }}
             onClick={() => select(n)}
           >
-            <span>0{n + 1}</span> {name} <em>{skills[n][1]}</em>
+            <span className="selector-bg" aria-hidden="true" />
+            <span className="selector-art" aria-hidden="true">
+              <Image
+                src={`/${skillArt[n]}.webp`}
+                alt=""
+                width={320}
+                height={380}
+                loading="eager"
+                sizes="(max-width:800px) 180px, 260px"
+              />
+            </span>
+            <span className="selector-num">0{n + 1}</span>
+            <strong className="selector-title">{name}</strong>
+            <em>{skills[n][1]}</em>
             <b>{skills[n][3]}</b>
           </button>
         ))}
@@ -107,7 +122,9 @@ export function Engine() {
       .querySelectorAll("section, .passage")
       .forEach((s) => observer.observe(s));
     document
-      .querySelectorAll<HTMLImageElement>(".marker img, .watcher, .squad img")
+      .querySelectorAll<HTMLImageElement>(
+        ".corridor-char img, .selector-art img, .watcher, .squad img",
+      )
       .forEach((img) => {
         if (typeof img.decode === "function") img.decode().catch(() => {});
       });
@@ -129,13 +146,34 @@ export function Engine() {
 
     mm.add("(prefers-reduced-motion:no-preference)", () => {
       let timer = 0;
-      const revealLimitlessPaths = () =>
+      const revealLimitlessPaths = () => {
         gsap.to(".stage svg path", {
           strokeDashoffset: 0,
           duration: 1.5,
           stagger: 0.22,
           ease: "power2.out",
         });
+        gsap.fromTo(
+          ".hero-curtain",
+          { yPercent: 100 },
+          {
+            yPercent: 0,
+            duration: 1.0,
+            ease: "expo.inOut",
+            clearProps: "transform",
+          },
+        );
+        gsap.fromTo(
+          ".hero-curtain-in",
+          { yPercent: -100 },
+          {
+            yPercent: 0,
+            duration: 1.0,
+            ease: "expo.inOut",
+            clearProps: "transform",
+          },
+        );
+      };
 
       if (!location.hash && !scrollY && !sessionStorage.getItem("awaken")) {
         gate.showModal();
@@ -217,12 +255,56 @@ export function Engine() {
         .to(".hero", { scale: 1.12, duration: 1 }, 0)
         .to(".copy h1", { yPercent: -12, duration: 1 }, 0)
         .to(".stage svg", { yPercent: -8, duration: 1 }, 0);
+      const smooth = (a: number, b: number, x: number) => {
+        const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return t * t * (3 - 2 * t);
+      };
+      const castNodes = gsap.utils
+        .toArray<HTMLElement>(".corridor-char")
+        .map((el) => ({
+          el,
+          z: Number(el.dataset.z || 0),
+          side: Number(el.dataset.side || 0),
+          boss: el.classList.contains("corridor-char--boss"),
+          aura: el.querySelector<HTMLElement>(".corridor-aura"),
+        }));
+      const updateCast = (progress: number) => {
+        const camZ = progress * 6420;
+        const isMob = window.innerWidth <= 800;
+        const focal = isMob ? 500 : 680;
+        const laneX = isMob ? 132 : 340;
+        for (let i = 0; i < castNodes.length; i++) {
+          const c = castNodes[i];
+          const dist = c.z - camZ;
+          if (dist < 60 || dist > 2350) {
+            c.el.style.visibility = "hidden";
+            continue;
+          }
+          const persp = Math.max(0.2, Math.min(1.42, focal / dist));
+          const fadeIn = 1 - smooth(1500, 2350, dist);
+          const fadeOut = smooth(85, 290, dist);
+          const alpha = fadeIn * fadeOut;
+          const lunge = 1 - smooth(220, 780, dist);
+          const scale = persp * (1 + lunge * (c.boss ? 0.16 : 0.08));
+          const tx = c.side * laneX * persp * (1 + lunge * 0.22);
+          const ty = (c.boss ? 18 : 26) * persp - lunge * (c.boss ? 16 : 8);
+          c.el.style.visibility = alpha > 0.015 ? "visible" : "hidden";
+          c.el.style.opacity = alpha.toFixed(3);
+          c.el.style.zIndex = String(Math.round(3000 - dist));
+          c.el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          if (c.aura) {
+            c.aura.style.opacity = (0.36 + lunge * 0.56).toFixed(2);
+          }
+        }
+      };
+      updateCast(0);
       const fly = gsap.timeline({
         scrollTrigger: {
           trigger: ".passage",
           start: "top top",
           end: "bottom bottom",
           scrub: true,
+          onUpdate: (self) => updateCast(self.progress),
         },
         defaults: { ease: "none", force3D: true },
       });
@@ -256,11 +338,6 @@ export function Engine() {
           { opacity: 1, scale: 1, y: 0, ease: "power2.out", duration: 1.5 },
           8.35,
         );
-      gsap.utils.toArray<HTMLElement>(".marker").forEach((el, i) => {
-        fly
-          .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.34 }, i * 2.18)
-          .to(el, { opacity: 0, duration: 0.38 }, i * 2.18 + 1.55);
-      });
       const mob = window.innerWidth <= 800;
       gsap.from(".watcher", {
         xPercent: mob ? -12 : -18,
